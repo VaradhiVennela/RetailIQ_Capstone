@@ -1,0 +1,23 @@
+# Generated raw datasets
+data/raw/
+data/processed/*.parquet
+data/quarantine/
+data/warehouse/
+data/gold/
+
+# dbt-generated artifacts and local logs
+dbt_retail/target/
+dbt_retail/dbt_packages/
+dbt_retail/logs/
+logs/
+*.log
+*.duckdb
+*.duckdb.wal
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/

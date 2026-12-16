@@ -1,0 +1,87 @@
+{
+  "datasets": {
+    "dim_customer": {
+      "logical_sha256": "25759eb49638a8345d54fe2328d931e80361bde4c9b6c3703ecdf2f602dbe348",
+      "primary_key": "customer_id",
+      "primary_keys_unique": true,
+      "record_count": 250
+    },
+    "dim_date": {
+      "logical_sha256": "4ccc978b45324677a30e104f2059fe07b752eb391dc0af71b888076887d5b144",
+      "primary_key": "date_key",
+      "primary_keys_unique": true,
+      "record_count": 365
+    },
+    "dim_product": {
+      "logical_sha256": "4200c86e1f2afd120e986d6524a4968d2be9c9f365f536e226be912cec64ed28",
+      "primary_key": "product_id",
+      "primary_keys_unique": true,
+      "record_count": 100
+    },
+    "fact_returns": {
+      "logical_sha256": "5f8832bc9808492e7ce02f8336bec319d5d7b64f4c81dc6a36137e66ae0a22ef",
+      "primary_key": "return_id",
+      "primary_keys_unique": true,
+      "record_count": 500
+    },
+    "fact_sales": {
+      "logical_sha256": "14657cbcfe75673a319f9071085be564db66de99013518e1063163e66d3fa4d5",
+      "primary_key": "sale_id",
+      "primary_keys_unique": true,
+      "record_count": 5000
+    },
+    "mart_monthly_sales": {
+      "logical_sha256": "a6e58477e126d5ee38ad823d4a6c73d9272d6e628428956a2898bb53a1947340",
+      "primary_key": null,
+      "primary_keys_unique": null,
+      "record_count": 24
+    },
+    "mart_product_performance": {
+      "logical_sha256": "92274706175cb47a70806b0a45cff274a9f80ef2aa3827588744d16166b6ae33",
+      "primary_key": null,
+      "primary_keys_unique": null,
+      "record_count": 100
+    },
+    "mart_regional_sales": {
+      "logical_sha256": "ff92399887f801b129e2a647786295c7e0bbd51e8bbc4d4147306bfa36b208f5",
+      "primary_key": null,
+      "primary_keys_unique": null,
+      "record_count": 5
+    },
+    "mart_revenue_summary": {
+      "logical_sha256": "efbef579c55d7059853a7a1975365579eab9fdcb86adc6debbeb8db3e8943a4c",
+      "primary_key": null,
+      "primary_keys_unique": null,
+      "record_count": 1
+    }
+  },
+  "expected_gold_record_counts": {
+    "dim_customer": 250,
+    "dim_date": 365,
+    "dim_product": 100,
+    "fact_returns": 500,
+    "fact_sales": 5000,
+    "mart_monthly_sales": 24,
+    "mart_product_performance": 100,
+    "mart_regional_sales": 5,
+    "mart_revenue_summary": 1
+  },
+  "financial_totals": {
+    "gross_revenue": "6756895.91",
+    "net_revenue": "6332787.05",
+    "refunds": "424108.86"
+  },
+  "financial_totals_match": true,
+  "first_run_id": "14cdc0b5-4896-4a3a-91da-78403de82794",
+  "gold_record_counts_match": true,
+  "logical_gold_contents_match": true,
+  "primary_keys_unique": true,
+  "second_run_id": "c7d3a34c-f298-48a6-b221-95b796acb838",
+  "source_record_counts": {
+    "customers": 250,
+    "products": 100,
+    "returns": 500,
+    "sales": 5000
+  },
+  "verification_status": "passed"
+}

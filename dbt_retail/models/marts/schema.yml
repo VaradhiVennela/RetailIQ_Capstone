@@ -1,0 +1,197 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: >-
+      Current-state customer dimension. Grain: one row per customer_key, where
+      the stable synthetic customer natural key is used directly. SCD Type 1 is
+      appropriate because this static baseline contains no historical customer
+      snapshots to preserve; no historical attribute changes are modeled.
+    columns:
+      - name: customer_key
+        description: Deterministic customer dimension key; equal to customer_id.
+        data_tests: [not_null, unique]
+      - name: customer_id
+        description: Stable synthetic customer identifier.
+        data_tests: [not_null, unique]
+      - name: customer_segment
+        description: Current customer segment.
+        data_tests: [not_null]
+      - name: city
+        description: Synthetic city.
+        data_tests: [not_null]
+      - name: region
+        description: Synthetic regional grouping.
+        data_tests: [not_null]
+      - name: join_date
+        description: Customer join date.
+        data_tests: [not_null]
+
+  - name: dim_product
+    description: >-
+      Current-state product dimension. Grain: one row per product_key; stable
+      synthetic product natural key is used directly. SCD Type 1 is sufficient
+      for this static product baseline with no historical price/cost snapshots.
+    columns:
+      - name: product_key
+        description: Deterministic product dimension key; equal to product_id.
+        data_tests: [not_null, unique]
+      - name: product_id
+        description: Stable synthetic product identifier.
+        data_tests: [not_null, unique]
+      - name: product_name
+        description: Synthetic product label.
+        data_tests: [not_null]
+      - name: category
+        description: Product category.
+        data_tests: [not_null]
+      - name: unit_price
+        description: Current selling price per unit, DECIMAL(18,2).
+        data_tests: [not_null]
+      - name: unit_cost
+        description: Current synthetic product cost per unit, DECIMAL(18,2).
+        data_tests: [not_null]
+
+  - name: dim_date
+    description: >-
+      Continuous calendar date dimension covering the minimum through maximum
+      date found in both the sale-date and return-date streams.
+    columns:
+      - name: date_key
+        description: Integer YYYYMMDD date key.
+        data_tests: [not_null, unique]
+      - name: date_day
+        description: Calendar date.
+        data_tests: [not_null, unique]
+      - name: day_of_month
+        description: Day number within the month.
+      - name: day_of_week
+        description: DuckDB day-of-week number, Sunday=0.
+      - name: day_name
+        description: Full weekday name.
+      - name: month_number
+        description: Month number from 1 through 12.
+      - name: month_name
+        description: Full month name.
+      - name: quarter_number
+        description: Calendar quarter from 1 through 4.
+      - name: year_number
+        description: Calendar year.
+      - name: day_of_year
+        description: Day number within the year.
+      - name: is_weekend
+        description: True for Saturday or Sunday.
+
+  - name: fact_sales
+    description: >-
+      Transaction fact. Grain: exactly one row per sale_id. gross_revenue is
+      recognized on sale_date; gross_profit_before_returns subtracts synthetic
+      product cost but not refunds.
+    columns:
+      - name: sale_id
+        description: Sale transaction primary key.
+        data_tests: [not_null, unique]
+      - name: date_key
+        description: Sale transaction date key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: sale_date
+        description: Transaction date.
+        data_tests: [not_null]
+      - name: customer_key
+        description: Customer dimension key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: product_key
+        description: Product dimension key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: quantity
+        description: Units purchased; positive for accepted records.
+        data_tests: [not_null]
+      - name: unit_price
+        description: Original unit selling price, DECIMAL(18,2).
+      - name: gross_revenue
+        description: Sale quantity times unit price, DECIMAL(18,2).
+      - name: sales_cost
+        description: Sale quantity times synthetic product unit cost, DECIMAL(18,2).
+      - name: gross_profit_before_returns
+        description: Gross revenue minus sales cost; before returns, DECIMAL(18,2).
+      - name: payment_method
+        description: Synthetic payment method.
+
+  - name: fact_returns
+    description: >-
+      Return transaction fact. Grain: exactly one row per return_id. Refunds
+      are reported against return_date; original_sale_date is retained for
+      cohort analysis. Dimension keys come from the original sale.
+    columns:
+      - name: return_id
+        description: Return transaction primary key.
+        data_tests: [not_null, unique]
+      - name: sale_id
+        description: Original sale business key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_sales')
+                field: sale_id
+      - name: return_date_key
+        description: Date key for the return event.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: return_date
+        description: Date the refund transaction occurred.
+        data_tests: [not_null]
+      - name: original_sale_date_key
+        description: Date key for the originating sale.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: original_sale_date
+        description: Original sale transaction date.
+        data_tests: [not_null]
+      - name: customer_key
+        description: Customer key inherited from the original sale.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: product_key
+        description: Product key inherited from the original sale.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: return_quantity
+        description: Positive number of returned units.
+        data_tests: [not_null]
+      - name: refund_amount
+        description: Return quantity times original sale unit price, DECIMAL(18,2).
+        data_tests: [not_null]
+      - name: return_reason
+        description: Synthetic return reason.

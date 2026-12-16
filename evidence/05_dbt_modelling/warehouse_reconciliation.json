@@ -1,0 +1,93 @@
+{
+  "checks": {
+    "financial_reconciliation": true,
+    "foreign_key_integrity": {
+      "returns_customer_fk": true,
+      "returns_event_date_fk": true,
+      "returns_original_date_fk": true,
+      "returns_product_fk": true,
+      "returns_sale_fk": true,
+      "sales_customer_fk": true,
+      "sales_date_fk": true,
+      "sales_product_fk": true
+    },
+    "record_counts": {
+      "customers_source_to_dimension": true,
+      "date_dimension_covers_source_range": true,
+      "products_source_to_dimension": true,
+      "returns_source_to_fact": true,
+      "sales_source_to_fact": true
+    },
+    "return_dimension_keys_match_sale": true,
+    "unique_primary_keys": {
+      "dim_customer.customer_key": true,
+      "dim_date.date_key": true,
+      "dim_product.product_key": true,
+      "fact_returns.return_id": true,
+      "fact_sales.sale_id": true,
+      "raw_customers.customer_id": true,
+      "raw_products.product_id": true,
+      "raw_returns.return_id": true,
+      "raw_sales.sale_id": true
+    }
+  },
+  "counts": {
+    "dim_customer": 250,
+    "dim_date": 365,
+    "dim_product": 100,
+    "fact_returns": 500,
+    "fact_sales": 5000,
+    "source_customers": 250,
+    "source_products": 100,
+    "source_returns": 500,
+    "source_sales": 5000
+  },
+  "duplicate_key_counts": {
+    "dim_customer.customer_key": 0,
+    "dim_date.date_key": 0,
+    "dim_product.product_key": 0,
+    "fact_returns.return_id": 0,
+    "fact_sales.sale_id": 0,
+    "raw_customers.customer_id": 0,
+    "raw_products.product_id": 0,
+    "raw_returns.return_id": 0,
+    "raw_sales.sale_id": 0
+  },
+  "expected_counts": {
+    "customers": 250,
+    "products": 100,
+    "returns": 500,
+    "sales": 5000
+  },
+  "expected_financial_totals": {
+    "gross_revenue": "6756895.91",
+    "net_revenue": "6332787.05",
+    "refunds": "424108.86"
+  },
+  "failures": [],
+  "financial_totals": {
+    "gross_revenue": "6756895.91",
+    "net_revenue": "6332787.05",
+    "refunds": "424108.86"
+  },
+  "foreign_key_violation_counts": {
+    "returns_customer_fk": 0,
+    "returns_event_date_fk": 0,
+    "returns_original_date_fk": 0,
+    "returns_product_fk": 0,
+    "returns_sale_fk": 0,
+    "sales_customer_fk": 0,
+    "sales_date_fk": 0,
+    "sales_product_fk": 0
+  },
+  "pipeline_status": "passed",
+  "return_dimension_key_mismatches": 0,
+  "source_financial_totals": {
+    "gross_revenue": "6756895.91",
+    "net_revenue": "6332787.05",
+    "refunds": "424108.86"
+  },
+  "source_run_id": "00a12514-6f1b-497e-ad17-ab51bde2eefd",
+  "verified_at_utc": "2026-12-16T11:53:58.556874+00:00",
+  "warehouse": "data/warehouse/retailiq.duckdb"
+}

@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: stg_sales
+    description: >-
+      Typed sales staging view. Grain: one row per validated sale_id. Monetary
+      columns are DECIMAL(18,2); gross_amount is transaction-date revenue.
+    columns:
+      - name: sale_id
+        description: Stable sale identifier and staging primary key.
+        data_tests: [not_null, unique]
+      - name: customer_id
+        description: Synthetic customer natural key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: product_id
+        description: Synthetic product natural key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+      - name: sale_date
+        description: Date on which the transaction occurred.
+        data_tests: [not_null]
+      - name: quantity
+        description: Positive quantity purchased.
+        data_tests: [not_null]
+      - name: unit_price
+        description: Original unit selling price, exact DECIMAL(18,2).
+        data_tests: [not_null]
+      - name: gross_amount
+        description: Quantity multiplied by unit_price, exact DECIMAL(18,2).
+        data_tests: [not_null]
+      - name: payment_method
+        description: Synthetic payment category.
+        data_tests: [not_null]
+
+  - name: stg_customers
+    description: >-
+      Typed current-state customer attributes. Grain: one row per customer_id.
+      The source is a static synthetic baseline; Type 1 is sufficient because
+      no historical customer snapshots are generated.
+    columns:
+      - name: customer_id
+        description: Stable synthetic customer natural key.
+        data_tests: [not_null, unique]
+      - name: customer_segment
+        description: Current customer segment.
+        data_tests: [not_null]
+      - name: city
+        description: Synthetic city.
+        data_tests: [not_null]
+      - name: region
+        description: Synthetic reporting region.
+        data_tests: [not_null]
+      - name: join_date
+        description: Customer join date.
+        data_tests: [not_null]
+
+  - name: stg_products
+    description: >-
+      Typed current-state product attributes. Grain: one row per product_id.
+      Product unit_cost is the synthetic documented cost basis for margin.
+    columns:
+      - name: product_id
+        description: Stable synthetic product natural key.
+        data_tests: [not_null, unique]
+      - name: product_name
+        description: Synthetic product label.
+        data_tests: [not_null]
+      - name: category
+        description: Product category.
+        data_tests: [not_null]
+      - name: unit_price
+        description: Selling price per unit, exact DECIMAL(18,2).
+        data_tests: [not_null]
+      - name: unit_cost
+        description: Synthetic unit cost, exact DECIMAL(18,2).
+        data_tests: [not_null]
+
+  - name: stg_returns
+    description: >-
+      Typed return staging view. Grain: one row per return_id. Refund amounts
+      retain the original sale price and are exact DECIMAL(18,2).
+    columns:
+      - name: return_id
+        description: Stable return identifier and staging primary key.
+        data_tests: [not_null, unique]
+      - name: sale_id
+        description: Original sale identifier.
+        data_tests: [not_null]
+      - name: return_date
+        description: Date the return transaction occurred.
+        data_tests: [not_null]
+      - name: return_quantity
+        description: Positive number of units returned.
+        data_tests: [not_null]
+      - name: refund_amount
+        description: Original sale unit price times returned quantity, DECIMAL(18,2).
+        data_tests: [not_null]
+      - name: return_reason
+        description: Synthetic return reason.
+        data_tests: [not_null]

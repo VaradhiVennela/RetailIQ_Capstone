@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_sales_enriched
+    description: >-
+      One row per sale enriched from unique customer and product records. Joins
+      are many-to-one, preserving sale grain. sales_cost equals quantity times
+      the product's current synthetic unit_cost; gross_profit_before_returns is
+      gross amount less sales_cost, before refunds.
+    columns:
+      - name: sale_id
+        description: Sale business key; grain of this model.
+        data_tests: [not_null, unique]
+      - name: customer_id
+        description: Customer natural key.
+        data_tests: [not_null]
+      - name: product_id
+        description: Product natural key.
+        data_tests: [not_null]
+      - name: sales_cost
+        description: Extended synthetic product cost, DECIMAL(18,2).
+      - name: gross_profit_before_returns
+        description: Gross revenue less sales cost; before refunds, DECIMAL(18,2).
+
+  - name: int_returns_enriched
+    description: >-
+      One row per return enriched by looking up its original sale. Customer and
+      product keys come from that original transaction, not current return
+      attributes. The join is many-to-one against unique sale_id.
+    columns:
+      - name: return_id
+        description: Return business key and model grain.
+        data_tests: [not_null, unique]
+      - name: sale_id
+        description: Original sale business key.
+        data_tests: [not_null]
+      - name: original_sale_date
+        description: Date of the original transaction.
+        data_tests: [not_null]
+      - name: customer_id
+        description: Customer natural key from the original sale.
+        data_tests: [not_null]
+      - name: product_id
+        description: Product natural key from the original sale.
+        data_tests: [not_null]

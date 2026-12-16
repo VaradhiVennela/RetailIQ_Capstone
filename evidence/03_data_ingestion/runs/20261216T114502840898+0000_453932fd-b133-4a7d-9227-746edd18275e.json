@@ -1,0 +1,83 @@
+{
+  "accepted_counts": {
+    "customers": 250,
+    "products": 100,
+    "returns": 500,
+    "sales": 5000
+  },
+  "baseline_reconciliation": {
+    "actual_counts": {
+      "customers": 250,
+      "products": 100,
+      "returns": 500,
+      "sales": 5000
+    },
+    "actual_totals": {
+      "gross_revenue": "6756895.91",
+      "net_revenue": "6332787.05",
+      "refunds": "424108.86"
+    },
+    "expected_counts": {
+      "customers": 250,
+      "products": 100,
+      "returns": 500,
+      "sales": 5000
+    },
+    "expected_totals": {
+      "gross_revenue": "6756895.91",
+      "net_revenue": "6332787.05",
+      "refunds": "424108.86"
+    },
+    "matches": true,
+    "status": "verified"
+  },
+  "execution_time_seconds": 0.158515,
+  "financial_totals": {
+    "gross_revenue": "6756895.91",
+    "net_revenue": "6332787.05",
+    "refunds": "424108.86"
+  },
+  "pipeline_status": "completed",
+  "quarantine_file": "data\\quarantine\\rejections_20261216T114502840898+0000_453932fd-b133-4a7d-9227-746edd18275e.jsonl",
+  "record_count_reconciliation": {
+    "customers": {
+      "accepted_count": 250,
+      "reconciles": true,
+      "rejected_count": 0,
+      "source_count": 250
+    },
+    "products": {
+      "accepted_count": 100,
+      "reconciles": true,
+      "rejected_count": 0,
+      "source_count": 100
+    },
+    "returns": {
+      "accepted_count": 500,
+      "reconciles": true,
+      "rejected_count": 0,
+      "source_count": 500
+    },
+    "sales": {
+      "accepted_count": 5000,
+      "reconciles": true,
+      "rejected_count": 0,
+      "source_count": 5000
+    }
+  },
+  "rejected_counts": {
+    "customers": 0,
+    "products": 0,
+    "returns": 0,
+    "sales": 0
+  },
+  "run_id": "453932fd-b133-4a7d-9227-746edd18275e",
+  "source_counts": {
+    "customers": 250,
+    "products": 100,
+    "returns": 500,
+    "sales": 5000
+  },
+  "started_at_utc": "2026-12-16T11:45:02.840898+00:00",
+  "validation_failures": {}
+}

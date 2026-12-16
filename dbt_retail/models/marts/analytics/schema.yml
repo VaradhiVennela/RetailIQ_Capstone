@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: mart_revenue_summary
+    description: >-
+      Single-row lifetime reconciliation. Gross revenue and quantity are
+      transaction-date measures; refunds and returned quantity are return-date
+      events. net_revenue_lifetime is lifetime gross less lifetime refunds and
+      is not assigned to a single calendar period. Gross profit is before returns.
+    columns:
+      - name: sale_count
+        description: Number of sale transactions.
+      - name: return_count
+        description: Number of return transactions.
+      - name: gross_revenue_transaction_date
+        description: Sum of sales recognized on sale_date, DECIMAL(18,2).
+      - name: total_refunds_return_date
+        description: Sum of refunds recognized on return_date, DECIMAL(18,2).
+      - name: net_revenue_lifetime
+        description: Lifetime gross revenue less lifetime refunds, DECIMAL(18,2).
+      - name: total_sales_quantity
+        description: Total units sold on transaction date.
+      - name: total_returned_quantity
+        description: Total units returned on return date.
+      - name: return_rate_by_quantity
+        description: Lifetime returned quantity divided by lifetime sold quantity.
+      - name: gross_profit_before_returns
+        description: Gross revenue less synthetic sales cost, before refunds.
+
+  - name: mart_monthly_sales
+    description: >-
+      Monthly event streams use reporting_basis to prevent period misattribution.
+      transaction_date rows group sales by sale_date and calculate return rate by
+      original sale cohort; refund amount is null. return_date rows group actual
+      refund events by return_date; sales measures are null. A refund is never
+      silently moved into its originating sale month.
+    columns:
+      - name: period_start_date
+        description: First calendar day of the event month.
+      - name: reporting_basis
+        description: transaction_date or return_date event stream.
+      - name: gross_revenue
+        description: Transaction-date gross revenue; null on return-date rows.
+      - name: total_refunds
+        description: Return-date refunds; null on transaction-date rows.
+      - name: total_sales_quantity
+        description: Transaction-date units sold; null on return-date rows.
+      - name: total_returned_quantity
+        description: Returned units by sale cohort or actual return event, per reporting_basis.
+      - name: return_rate_by_quantity
+        description: Sale-cohort quantity rate; null on return-date rows.
+      - name: gross_profit_before_returns
+        description: Transaction-date gross profit before refunds.
+
+  - name: mart_regional_sales
+    description: >-
+      Lifetime regional aggregates. Sales revenue and gross profit use sale
+      transactions; refunds and returned quantity are actual return-date events
+      aggregated over the full baseline, not period netting.
+    columns:
+      - name: region
+        description: Synthetic customer region.
+        data_tests: [not_null, unique]
+      - name: gross_revenue_transaction_date
+        description: Lifetime gross sales revenue, DECIMAL(18,2).
+      - name: total_refunds_return_date
+        description: Lifetime refunds from return transactions, DECIMAL(18,2).
+      - name: total_sales_quantity
+        description: Lifetime quantity sold.
+      - name: total_returned_quantity
+        description: Lifetime quantity returned.
+      - name: return_rate_by_quantity
+        description: Lifetime returned quantity divided by sold quantity.
+      - name: gross_profit_before_returns
+        description: Lifetime gross profit before refunds, DECIMAL(18,2).
+
+  - name: mart_product_performance
+    description: >-
+      Lifetime product aggregates. Sales and returns are separately aggregated
+      to product grain before joining, preventing fact-to-fact financial fan-out.
+      Sales use sale_date; refunds use return_date.
+    columns:
+      - name: product_key
+        description: Product dimension key.
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: product_id
+        description: Synthetic product identifier.
+      - name: product_name
+        description: Synthetic product label.
+      - name: category
+        description: Product category.
+      - name: unit_price
+        description: Current synthetic product selling price, DECIMAL(18,2).
+      - name: unit_cost
+        description: Current synthetic product cost, DECIMAL(18,2).
+      - name: gross_revenue_transaction_date
+        description: Lifetime gross revenue from sale transactions.
+      - name: total_refunds_return_date
+        description: Lifetime refunds from return transactions.
+      - name: total_sales_quantity
+        description: Lifetime units sold.
+      - name: total_returned_quantity
+        description: Lifetime units returned.
+      - name: return_rate_by_quantity
+        description: Lifetime returned quantity divided by sold quantity.
+      - name: gross_profit_before_returns
+        description: Lifetime gross profit before refunds.

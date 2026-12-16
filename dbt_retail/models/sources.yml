@@ -1,0 +1,69 @@
+version: 2
+
+sources:
+  - name: retail_raw
+    description: >-
+      Validated, entirely synthetic staging data produced by Activity 03 and
+      loaded to the persistent DuckDB raw schema.
+    schema: raw
+    tables:
+      - name: sales
+        description: One source row per synthetic retail sale.
+        columns:
+          - name: sale_id
+            description: Stable unique identifier for the sale.
+          - name: customer_id
+            description: Synthetic customer natural key.
+          - name: product_id
+            description: Synthetic product natural key.
+          - name: sale_date
+            description: Transaction date.
+          - name: quantity
+            description: Positive quantity purchased.
+          - name: unit_price
+            description: Original selling price per unit, stored as DECIMAL.
+          - name: gross_amount
+            description: Quantity multiplied by the original unit price, DECIMAL.
+          - name: payment_method
+            description: Synthetic payment category.
+      - name: customers
+        description: Current synthetic customer attributes; one row per customer.
+        columns:
+          - name: customer_id
+            description: Stable synthetic customer natural key.
+          - name: customer_segment
+            description: Current customer segment.
+          - name: city
+            description: Synthetic city.
+          - name: region
+            description: Synthetic reporting region.
+          - name: join_date
+            description: Customer join date.
+      - name: products
+        description: Current synthetic product attributes; one row per product.
+        columns:
+          - name: product_id
+            description: Stable synthetic product natural key.
+          - name: product_name
+            description: Synthetic product label.
+          - name: category
+            description: Product category.
+          - name: unit_price
+            description: Selling price per unit, DECIMAL.
+          - name: unit_cost
+            description: Documented synthetic product cost per unit, DECIMAL.
+      - name: returns
+        description: One source row per return transaction.
+        columns:
+          - name: return_id
+            description: Stable unique identifier for the return.
+          - name: sale_id
+            description: Sale being returned.
+          - name: return_date
+            description: Date the return transaction occurred.
+          - name: return_quantity
+            description: Positive number of units returned.
+          - name: refund_amount
+            description: Returned quantity times the original sale unit price, DECIMAL.
+          - name: return_reason
+            description: Synthetic return reason.

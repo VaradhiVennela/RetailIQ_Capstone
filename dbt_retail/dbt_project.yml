@@ -1,0 +1,33 @@
+name: retailiq
+version: "1.0.0"
+config-version: 2
+
+profile: retailiq
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  retailiq:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+tests:
+  retailiq:
+    +severity: error
+
+quoting:
+  database: false
+  schema: false
+  identifier: false

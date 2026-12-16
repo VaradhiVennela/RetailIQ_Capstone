@@ -1,0 +1,10 @@
+retailiq:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/warehouse/retailiq.duckdb
+      schema: main
+      threads: 4
+      extensions:
+        - parquet

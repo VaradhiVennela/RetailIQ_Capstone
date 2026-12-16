@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "record_counts": {
+    "sales": 5000,
+    "customers": 250,
+    "products": 100,
+    "returns": 500
+  },
+  "gross_revenue": "6756895.91",
+  "total_refunds": "424108.86",
+  "net_revenue": "6332787.05"
+}

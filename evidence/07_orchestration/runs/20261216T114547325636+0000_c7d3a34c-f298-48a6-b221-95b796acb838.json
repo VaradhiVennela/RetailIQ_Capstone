@@ -1,0 +1,297 @@
+{
+  "accepted_record_counts": {
+    "customers": 250,
+    "products": 100,
+    "returns": 500,
+    "sales": 5000
+  },
+  "ended_at_utc": "2026-12-16T11:45:57.749879+00:00",
+  "error_message": null,
+  "execution_duration_seconds": 10.424243,
+  "failed_task": null,
+  "financial_reconciliation": {
+    "checks": {
+      "financial_reconciliation": true,
+      "foreign_key_integrity": {
+        "returns_customer_fk": true,
+        "returns_event_date_fk": true,
+        "returns_original_date_fk": true,
+        "returns_product_fk": true,
+        "returns_sale_fk": true,
+        "sales_customer_fk": true,
+        "sales_date_fk": true,
+        "sales_product_fk": true
+      },
+      "record_counts": {
+        "customers_source_to_dimension": true,
+        "date_dimension_covers_source_range": true,
+        "products_source_to_dimension": true,
+        "returns_source_to_fact": true,
+        "sales_source_to_fact": true
+      },
+      "return_dimension_keys_match_sale": true,
+      "unique_primary_keys": {
+        "dim_customer.customer_key": true,
+        "dim_date.date_key": true,
+        "dim_product.product_key": true,
+        "fact_returns.return_id": true,
+        "fact_sales.sale_id": true,
+        "raw_customers.customer_id": true,
+        "raw_products.product_id": true,
+        "raw_returns.return_id": true,
+        "raw_sales.sale_id": true
+      }
+    },
+    "financial_totals": {
+      "gross_revenue": "6756895.91",
+      "net_revenue": "6332787.05",
+      "refunds": "424108.86"
+    },
+    "status": "passed"
+  },
+  "gold_manifest_path": "data/gold/manifest.json",
+  "gold_manifest_published": true,
+  "output_record_counts": {
+    "dim_customer": 250,
+    "dim_date": 365,
+    "dim_product": 100,
+    "fact_returns": 500,
+    "fact_sales": 5000,
+    "mart_monthly_sales": 24,
+    "mart_product_performance": 100,
+    "mart_regional_sales": 5,
+    "mart_revenue_summary": 1
+  },
+  "overall_pipeline_status": "completed",
+  "pipeline_run_id": "c7d3a34c-f298-48a6-b221-95b796acb838",
+  "rejected_record_counts": {
+    "customers": 0,
+    "products": 0,
+    "returns": 0,
+    "sales": 0
+  },
+  "source_record_counts": {
+    "customers": 250,
+    "products": 100,
+    "returns": 500,
+    "sales": 5000
+  },
+  "source_run_id": "2426dbfd-9c42-44a6-b46e-8e3782f85ef0",
+  "started_at_utc": "2026-12-16T11:45:47.325636+00:00",
+  "task_results": [
+    {
+      "attempt_count": 1,
+      "blocked_by": null,
+      "duration_seconds": 0.00095,
+      "ended_at_utc": "2026-12-16T11:45:47.326631+00:00",
+      "error_messages": [],
+      "result": {
+        "sales_header_columns": 8,
+        "sources_available": true,
+        "sqlite_tables": [
+          "customers",
+          "products",
+          "returns"
+        ]
+      },
+      "started_at_utc": "2026-12-16T11:45:47.325636+00:00",
+      "task_name": "source_availability",
+      "task_status": "succeeded"
+    },
+    {
+      "attempt_count": 1,
+      "blocked_by": null,
+      "duration_seconds": 1.022389,
+      "ended_at_utc": "2026-12-16T11:45:48.349218+00:00",
+      "error_messages": [],
+      "result": {
+        "accepted_record_counts": {
+          "customers": 250,
+          "products": 100,
+          "returns": 500,
+          "sales": 5000
+        },
+        "financial_totals": {
+          "gross_revenue": "6756895.91",
+          "net_revenue": "6332787.05",
+          "refunds": "424108.86"
+        },
+        "rejected_record_counts": {
+          "customers": 0,
+          "products": 0,
+          "returns": 0,
+          "sales": 0
+        },
+        "source_record_counts": {
+          "customers": 250,
+          "products": 100,
+          "returns": 500,
+          "sales": 5000
+        },
+        "source_run_id": "2426dbfd-9c42-44a6-b46e-8e3782f85ef0"
+      },
+      "started_at_utc": "2026-12-16T11:45:47.326631+00:00",
+      "task_name": "ingestion",
+      "task_status": "succeeded"
+    },
+    {
+      "attempt_count": 1,
+      "blocked_by": null,
+      "duration_seconds": 0.498279,
+      "ended_at_utc": "2026-12-16T11:45:48.846973+00:00",
+      "error_messages": [],
+      "result": {
+        "record_counts": {
+          "customers": 250,
+          "products": 100,
+          "returns": 500,
+          "sales": 5000
+        },
+        "source_run_id": "2426dbfd-9c42-44a6-b46e-8e3782f85ef0",
+        "warehouse": "data/warehouse/retailiq.duckdb"
+      },
+      "started_at_utc": "2026-12-16T11:45:48.349218+00:00",
+      "task_name": "duckdb_load",
+      "task_status": "succeeded"
+    },
+    {
+      "attempt_count": 1,
+      "blocked_by": null,
+      "duration_seconds": 7.86282,
+      "ended_at_utc": "2026-12-16T11:45:56.709958+00:00",
+      "error_messages": [],
+      "result": {
+        "data_test_count": 100,
+        "dbt_invocation_id": "ab80955a-bd2e-4ec0-a469-48621d8ad111",
+        "model_count": 15,
+        "successful_node_count": 115
+      },
+      "started_at_utc": "2026-12-16T11:45:48.846973+00:00",
+      "task_name": "dbt_build",
+      "task_status": "succeeded"
+    },
+    {
+      "attempt_count": 1,
+      "blocked_by": null,
+      "duration_seconds": 0.468248,
+      "ended_at_utc": "2026-12-16T11:45:57.178712+00:00",
+      "error_messages": [],
+      "result": {
+        "checks": {
+          "financial_reconciliation": true,
+          "foreign_key_integrity": {
+            "returns_customer_fk": true,
+            "returns_event_date_fk": true,
+            "returns_original_date_fk": true,
+            "returns_product_fk": true,
+            "returns_sale_fk": true,
+            "sales_customer_fk": true,
+            "sales_date_fk": true,
+            "sales_product_fk": true
+          },
+          "record_counts": {
+            "customers_source_to_dimension": true,
+            "date_dimension_covers_source_range": true,
+            "products_source_to_dimension": true,
+            "returns_source_to_fact": true,
+            "sales_source_to_fact": true
+          },
+          "return_dimension_keys_match_sale": true,
+          "unique_primary_keys": {
+            "dim_customer.customer_key": true,
+            "dim_date.date_key": true,
+            "dim_product.product_key": true,
+            "fact_returns.return_id": true,
+            "fact_sales.sale_id": true,
+            "raw_customers.customer_id": true,
+            "raw_products.product_id": true,
+            "raw_returns.return_id": true,
+            "raw_sales.sale_id": true
+          }
+        },
+        "counts": {
+          "dim_customer": 250,
+          "dim_date": 365,
+          "dim_product": 100,
+          "fact_returns": 500,
+          "fact_sales": 5000,
+          "source_customers": 250,
+          "source_products": 100,
+          "source_returns": 500,
+          "source_sales": 5000
+        },
+        "financial_totals": {
+          "gross_revenue": "6756895.91",
+          "net_revenue": "6332787.05",
+          "refunds": "424108.86"
+        },
+        "report_path": "evidence/05_dbt_modelling/warehouse_reconciliation.json"
+      },
+      "started_at_utc": "2026-12-16T11:45:56.709958+00:00",
+      "task_name": "warehouse_reconciliation",
+      "task_status": "succeeded"
+    },
+    {
+      "attempt_count": 1,
+      "blocked_by": null,
+      "duration_seconds": 0.452044,
+      "ended_at_utc": "2026-12-16T11:45:57.630348+00:00",
+      "error_messages": [],
+      "result": {
+        "financial_totals": {
+          "gross_revenue": "6756895.91",
+          "net_revenue": "6332787.05",
+          "refunds": "424108.86"
+        },
+        "record_counts": {
+          "dim_customer": 250,
+          "dim_date": 365,
+          "dim_product": 100,
+          "fact_returns": 500,
+          "fact_sales": 5000,
+          "mart_monthly_sales": 24,
+          "mart_product_performance": 100,
+          "mart_regional_sales": 5,
+          "mart_revenue_summary": 1
+        },
+        "source_run_id": "2426dbfd-9c42-44a6-b46e-8e3782f85ef0",
+        "staging_manifest": "D:\\RetailIQ_Capstone\\data\\gold\\.orchestration-staging-c7d3a34c-f298-48a6-b221-95b796acb838\\manifest.json"
+      },
+      "started_at_utc": "2026-12-16T11:45:57.178712+00:00",
+      "task_name": "gold_export",
+      "task_status": "succeeded"
+    },
+    {
+      "attempt_count": 1,
+      "blocked_by": null,
+      "duration_seconds": 0.119281,
+      "ended_at_utc": "2026-12-16T11:45:57.749879+00:00",
+      "error_messages": [],
+      "result": {
+        "dbt_invocation_id": "ab80955a-bd2e-4ec0-a469-48621d8ad111",
+        "financial_totals": {
+          "gross_revenue": "6756895.91",
+          "net_revenue": "6332787.05",
+          "refunds": "424108.86"
+        },
+        "manifest_path": "data/gold/manifest.json",
+        "manifest_published": true,
+        "record_counts": {
+          "dim_customer": 250,
+          "dim_date": 365,
+          "dim_product": 100,
+          "fact_returns": 500,
+          "fact_sales": 5000,
+          "mart_monthly_sales": 24,
+          "mart_product_performance": 100,
+          "mart_regional_sales": 5,
+          "mart_revenue_summary": 1
+        },
+        "source_run_id": "2426dbfd-9c42-44a6-b46e-8e3782f85ef0"
+      },
+      "started_at_utc": "2026-12-16T11:45:57.630348+00:00",
+      "task_name": "final_audit",
+      "task_status": "succeeded"
+    }
+  ]
+}
