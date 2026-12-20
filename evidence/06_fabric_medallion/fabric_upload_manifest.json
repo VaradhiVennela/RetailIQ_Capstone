@@ -1,0 +1,966 @@
+{
+  "files": [
+    {
+      "file_name": "customers.csv",
+      "layer": "bronze",
+      "path": "bronze/customers.csv",
+      "record_count": 250,
+      "schema": [
+        {
+          "name": "customer_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "customer_segment",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "city",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "join_date",
+          "nullable": true,
+          "type": "date"
+        }
+      ],
+      "sha256": "be2b92267e3cc8dd75a170d74bfc430f5c69ccc3cf44518c57418d2f9bf382c2",
+      "source": "data/raw/retail_operations.db#customers"
+    },
+    {
+      "file_name": "products.csv",
+      "layer": "bronze",
+      "path": "bronze/products.csv",
+      "record_count": 100,
+      "schema": [
+        {
+          "name": "product_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "product_name",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "unit_price",
+          "nullable": true,
+          "type": "decimal(18,2)"
+        },
+        {
+          "name": "unit_cost",
+          "nullable": true,
+          "type": "decimal(18,2)"
+        }
+      ],
+      "sha256": "b862dc4683825ecd98dd02097641886c3ed43242cd0e0a8a6bc487e2e64ccf23",
+      "source": "data/raw/retail_operations.db#products"
+    },
+    {
+      "file_name": "returns.csv",
+      "layer": "bronze",
+      "path": "bronze/returns.csv",
+      "record_count": 500,
+      "schema": [
+        {
+          "name": "return_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "sale_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "return_date",
+          "nullable": true,
+          "type": "date"
+        },
+        {
+          "name": "return_quantity",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "refund_amount",
+          "nullable": true,
+          "type": "decimal(18,2)"
+        },
+        {
+          "name": "return_reason",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "sha256": "21c1c62940ceb29b9853614401d1bfb2cbf4624543fe5526c6a1a94dccb3e353",
+      "source": "data/raw/retail_operations.db#returns"
+    },
+    {
+      "file_name": "sales.csv",
+      "layer": "bronze",
+      "path": "bronze/sales.csv",
+      "record_count": 5000,
+      "schema": [
+        {
+          "name": "sale_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "customer_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "product_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "name": "sale_date",
+          "nullable": true,
+          "type": "date"
+        },
+        {
+          "name": "quantity",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "unit_price",
+          "nullable": true,
+          "type": "decimal(18,2)"
+        },
+        {
+          "name": "gross_amount",
+          "nullable": true,
+          "type": "decimal(18,2)"
+        },
+        {
+          "name": "payment_method",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "sha256": "059003de44c565ad651d4c00d094a97a57963284a9444a923305aab5a285f6e5",
+      "source": "data/raw/sales.csv"
+    },
+    {
+      "file_name": "dim_customer.parquet",
+      "layer": "gold",
+      "path": "gold/dim_customer.parquet",
+      "record_count": 250,
+      "schema": [
+        {
+          "name": "customer_key",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "customer_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "customer_segment",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "city",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "join_date",
+          "nullable": false,
+          "type": "date32[day]"
+        }
+      ],
+      "sha256": "794a576dac368008d607b5e411ad04237d7b1af334c58f055bd24f30410c5ede",
+      "source": "data/gold/dim_customer.parquet"
+    },
+    {
+      "file_name": "dim_date.parquet",
+      "layer": "gold",
+      "path": "gold/dim_date.parquet",
+      "record_count": 365,
+      "schema": [
+        {
+          "name": "date_key",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "date_day",
+          "nullable": false,
+          "type": "date32[day]"
+        },
+        {
+          "name": "day_of_month",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "day_of_week",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "day_name",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "month_number",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "month_name",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "quarter_number",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "year_number",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "day_of_year",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "is_weekend",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "sha256": "9bbe2faa2041db58dfdf722d5e6d240f21123d7672b631710301fe7c06dcf6d9",
+      "source": "data/gold/dim_date.parquet"
+    },
+    {
+      "file_name": "dim_product.parquet",
+      "layer": "gold",
+      "path": "gold/dim_product.parquet",
+      "record_count": 100,
+      "schema": [
+        {
+          "name": "product_key",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "product_name",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "unit_price",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "unit_cost",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        }
+      ],
+      "sha256": "ba472b0a9762b380a5d1ddd54e27b57eed59d187337bd0cc917436eebcf67397",
+      "source": "data/gold/dim_product.parquet"
+    },
+    {
+      "file_name": "fact_returns.parquet",
+      "layer": "gold",
+      "path": "gold/fact_returns.parquet",
+      "record_count": 500,
+      "schema": [
+        {
+          "name": "return_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "sale_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "return_date_key",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "return_date",
+          "nullable": false,
+          "type": "date32[day]"
+        },
+        {
+          "name": "original_sale_date_key",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "original_sale_date",
+          "nullable": false,
+          "type": "date32[day]"
+        },
+        {
+          "name": "customer_key",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "product_key",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "return_quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "refund_amount",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "return_reason",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "sha256": "e6d15ab1fd181af0be0a8ae811cce76cee9d07294790a5e4fb1ffa726b2e2426",
+      "source": "data/gold/fact_returns.parquet"
+    },
+    {
+      "file_name": "fact_sales.parquet",
+      "layer": "gold",
+      "path": "gold/fact_sales.parquet",
+      "record_count": 5000,
+      "schema": [
+        {
+          "name": "sale_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "date_key",
+          "nullable": false,
+          "type": "int32"
+        },
+        {
+          "name": "sale_date",
+          "nullable": false,
+          "type": "date32[day]"
+        },
+        {
+          "name": "customer_key",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "product_key",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "unit_price",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "gross_revenue",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "sales_cost",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "gross_profit_before_returns",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "payment_method",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "sha256": "168bd0e834371e4f19cc1ccc092a0fd80ab4d288b94603cecfa296695a58911a",
+      "source": "data/gold/fact_sales.parquet"
+    },
+    {
+      "file_name": "mart_monthly_sales.parquet",
+      "layer": "gold",
+      "path": "gold/mart_monthly_sales.parquet",
+      "record_count": 24,
+      "schema": [
+        {
+          "name": "period_start_date",
+          "nullable": false,
+          "type": "date32[day]"
+        },
+        {
+          "name": "reporting_basis",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "gross_revenue",
+          "nullable": true,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "total_refunds",
+          "nullable": true,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "total_sales_quantity",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "total_returned_quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "return_rate_by_quantity",
+          "nullable": true,
+          "type": "double"
+        },
+        {
+          "name": "gross_profit_before_returns",
+          "nullable": true,
+          "type": "decimal128(18, 2)"
+        }
+      ],
+      "sha256": "d59f827b3aeffd0ca0b13abbd83b5256d0042ad8fb8f161933ba0ecfda46f9e5",
+      "source": "data/gold/mart_monthly_sales.parquet"
+    },
+    {
+      "file_name": "mart_product_performance.parquet",
+      "layer": "gold",
+      "path": "gold/mart_product_performance.parquet",
+      "record_count": 100,
+      "schema": [
+        {
+          "name": "product_key",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "product_name",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "unit_price",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "unit_cost",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "gross_revenue_transaction_date",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "total_refunds_return_date",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "total_sales_quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "total_returned_quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "return_rate_by_quantity",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "name": "gross_profit_before_returns",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        }
+      ],
+      "sha256": "2685d22053ae663978e1d0af0aa34817eb26ddbd13ec6134f592bfa1dc72e370",
+      "source": "data/gold/mart_product_performance.parquet"
+    },
+    {
+      "file_name": "mart_regional_sales.parquet",
+      "layer": "gold",
+      "path": "gold/mart_regional_sales.parquet",
+      "record_count": 5,
+      "schema": [
+        {
+          "name": "region",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "name": "gross_revenue_transaction_date",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "total_refunds_return_date",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "total_sales_quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "total_returned_quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "return_rate_by_quantity",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "name": "gross_profit_before_returns",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        }
+      ],
+      "sha256": "a3fc3b92cef9ec498d7ee102b09e603b7726faaa6f206f5dac46c2d0f7b86aaf",
+      "source": "data/gold/mart_regional_sales.parquet"
+    },
+    {
+      "file_name": "mart_revenue_summary.parquet",
+      "layer": "gold",
+      "path": "gold/mart_revenue_summary.parquet",
+      "record_count": 1,
+      "schema": [
+        {
+          "name": "sale_count",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "return_count",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "gross_revenue_transaction_date",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "total_refunds_return_date",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "net_revenue_lifetime",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        },
+        {
+          "name": "total_sales_quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "total_returned_quantity",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "name": "return_rate_by_quantity",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "name": "gross_profit_before_returns",
+          "nullable": false,
+          "type": "decimal128(18, 2)"
+        }
+      ],
+      "sha256": "f42c205831d666659a57d16749480b5f5f4e8b9340c2686c43046bb931d86620",
+      "source": "data/gold/mart_revenue_summary.parquet"
+    },
+    {
+      "file_name": "customers.parquet",
+      "layer": "silver_reference",
+      "path": "silver_reference/customers.parquet",
+      "record_count": 250,
+      "schema": [
+        {
+          "name": "customer_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "customer_segment",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "city",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "region",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "join_date",
+          "nullable": true,
+          "type": "date32[day]"
+        }
+      ],
+      "sha256": "2246c6bf6d8df413fa607724ff7f0d4dbe1ba5338f0b8998cd4e8f51383f684b",
+      "source": "data/processed/customers.parquet"
+    },
+    {
+      "file_name": "products.parquet",
+      "layer": "silver_reference",
+      "path": "silver_reference/products.parquet",
+      "record_count": 100,
+      "schema": [
+        {
+          "name": "product_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "product_name",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "category",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "unit_price",
+          "nullable": true,
+          "type": "decimal128(5, 2)"
+        },
+        {
+          "name": "unit_cost",
+          "nullable": true,
+          "type": "decimal128(5, 2)"
+        }
+      ],
+      "sha256": "da44a80c00e6f4649af70fda1059050085a7f584a0e86e686ab9babb62df9e76",
+      "source": "data/processed/products.parquet"
+    },
+    {
+      "file_name": "returns.parquet",
+      "layer": "silver_reference",
+      "path": "silver_reference/returns.parquet",
+      "record_count": 500,
+      "schema": [
+        {
+          "name": "return_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "sale_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "return_date",
+          "nullable": true,
+          "type": "date32[day]"
+        },
+        {
+          "name": "return_quantity",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "refund_amount",
+          "nullable": true,
+          "type": "decimal128(6, 2)"
+        },
+        {
+          "name": "return_reason",
+          "nullable": true,
+          "type": "large_string"
+        }
+      ],
+      "sha256": "457cfccb93054c1e1009af41f7da739c15ac04c730bf2424b997e2be9933ff94",
+      "source": "data/processed/returns.parquet"
+    },
+    {
+      "file_name": "sales.parquet",
+      "layer": "silver_reference",
+      "path": "silver_reference/sales.parquet",
+      "record_count": 5000,
+      "schema": [
+        {
+          "name": "sale_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "customer_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "product_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "sale_date",
+          "nullable": true,
+          "type": "date32[day]"
+        },
+        {
+          "name": "quantity",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "unit_price",
+          "nullable": true,
+          "type": "decimal128(5, 2)"
+        },
+        {
+          "name": "gross_amount",
+          "nullable": true,
+          "type": "decimal128(6, 2)"
+        },
+        {
+          "name": "payment_method",
+          "nullable": true,
+          "type": "large_string"
+        }
+      ],
+      "sha256": "03c2af812b214f2ece11a9a3cfb731456610bf888ed4936f692bca9bf3efaab8",
+      "source": "data/processed/sales.parquet"
+    }
+  ],
+  "financial_reconciliation": {
+    "actual": {
+      "dbt_gold_facts": {
+        "gross_revenue": "6756895.91",
+        "net_revenue": "6332787.05",
+        "refunds": "424108.86"
+      },
+      "original_bronze_sources": {
+        "gross_revenue": "6756895.91",
+        "net_revenue": "6332787.05",
+        "refunds": "424108.86"
+      },
+      "validated_silver_reference": {
+        "gross_revenue": "6756895.91",
+        "net_revenue": "6332787.05",
+        "refunds": "424108.86"
+      }
+    },
+    "checks": {
+      "gold_counts_match_successful_run": {
+        "dim_customer": true,
+        "dim_date": true,
+        "dim_product": true,
+        "fact_returns": true,
+        "fact_sales": true,
+        "mart_monthly_sales": true,
+        "mart_product_performance": true,
+        "mart_regional_sales": true,
+        "mart_revenue_summary": true
+      },
+      "gold_financials_match_baseline": true,
+      "ingestion_baseline_reconciled": true,
+      "orchestration_run_completed": true,
+      "silver_counts_match_baseline": {
+        "customers": true,
+        "products": true,
+        "returns": true,
+        "sales": true
+      },
+      "silver_financials_match_baseline": true,
+      "source_counts_match_baseline": true,
+      "source_financials_match_baseline": true,
+      "source_records_match_silver_reference": {
+        "customers": true,
+        "products": true,
+        "returns": true,
+        "sales": true
+      },
+      "warehouse_reconciliation_passed": true
+    },
+    "expected_baseline": {
+      "gross_revenue": "6756895.91",
+      "net_revenue": "6332787.05",
+      "refunds": "424108.86"
+    },
+    "status": "passed"
+  },
+  "generated_at_utc": "2026-12-16T12:31:04.421185+00:00",
+  "manifest_version": 1,
+  "pipeline_status": "completed",
+  "record_counts": {
+    "bronze": {
+      "customers": 250,
+      "products": 100,
+      "returns": 500,
+      "sales": 5000
+    },
+    "gold": {
+      "dim_customer": 250,
+      "dim_date": 365,
+      "dim_product": 100,
+      "fact_returns": 500,
+      "fact_sales": 5000,
+      "mart_monthly_sales": 24,
+      "mart_product_performance": 100,
+      "mart_regional_sales": 5,
+      "mart_revenue_summary": 1
+    },
+    "silver_reference": {
+      "customers": 250,
+      "products": 100,
+      "returns": 500,
+      "sales": 5000
+    }
+  },
+  "source_dbt_invocation_id": "dcf3f25e-21d9-4561-b1de-fbfa3bc458a1",
+  "source_ingestion_run_id": "00a12514-6f1b-497e-ad17-ab51bde2eefd",
+  "source_orchestration_report": "evidence/07_orchestration/runs/20261216T115347505690+0000_7c3dd06f-08a5-4a49-a061-224e887426e3.json",
+  "source_pipeline_run_id": "7c3dd06f-08a5-4a49-a061-224e887426e3",
+  "source_to_output_mapping": {
+    "data/gold/dim_customer.parquet": [
+      "gold/dim_customer.parquet"
+    ],
+    "data/gold/dim_date.parquet": [
+      "gold/dim_date.parquet"
+    ],
+    "data/gold/dim_product.parquet": [
+      "gold/dim_product.parquet"
+    ],
+    "data/gold/fact_returns.parquet": [
+      "gold/fact_returns.parquet"
+    ],
+    "data/gold/fact_sales.parquet": [
+      "gold/fact_sales.parquet"
+    ],
+    "data/gold/mart_monthly_sales.parquet": [
+      "gold/mart_monthly_sales.parquet"
+    ],
+    "data/gold/mart_product_performance.parquet": [
+      "gold/mart_product_performance.parquet"
+    ],
+    "data/gold/mart_regional_sales.parquet": [
+      "gold/mart_regional_sales.parquet"
+    ],
+    "data/gold/mart_revenue_summary.parquet": [
+      "gold/mart_revenue_summary.parquet"
+    ],
+    "data/processed/customers.parquet": [
+      "silver_reference/customers.parquet"
+    ],
+    "data/processed/products.parquet": [
+      "silver_reference/products.parquet"
+    ],
+    "data/processed/returns.parquet": [
+      "silver_reference/returns.parquet"
+    ],
+    "data/processed/sales.parquet": [
+      "silver_reference/sales.parquet"
+    ],
+    "data/raw/retail_operations.db#customers": [
+      "bronze/customers.csv"
+    ],
+    "data/raw/retail_operations.db#products": [
+      "bronze/products.csv"
+    ],
+    "data/raw/retail_operations.db#returns": [
+      "bronze/returns.csv"
+    ],
+    "data/raw/sales.csv": [
+      "bronze/sales.csv"
+    ]
+  },
+  "synthetic_data_classification": {
+    "classification": "100% synthetic",
+    "contains_real_personal_information": false,
+    "description": "Deterministically generated RetailIQ capstone data; no real customer or retailer records are included."
+  }
+}

@@ -1,0 +1,545 @@
+{
+  "checks": [
+    {
+      "details": {
+        "business_rules": "passed",
+        "financial_totals": {
+          "gross_revenue": "6756895.91",
+          "net_revenue": "6332787.05",
+          "refunds": "424108.86"
+        },
+        "foreign_key_check": "passed",
+        "record_counts": {
+          "customers": 250,
+          "products": 100,
+          "returns": 500,
+          "sales": 5000
+        },
+        "schemas": "passed",
+        "total_source_records": 5850,
+        "unique_returned_sales": 500
+      },
+      "evidence_paths": [
+        "data/raw/sales.csv",
+        "data/raw/retail_operations.db"
+      ],
+      "name": "Synthetic source counts, schemas, keys, and business rules",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "record_counts": {
+          "customers": 250,
+          "products": 100,
+          "returns": 500,
+          "sales": 5000
+        },
+        "schemas_and_types": "passed"
+      },
+      "evidence_paths": [
+        "data/processed/customers.parquet",
+        "data/processed/products.parquet",
+        "data/processed/sales.parquet",
+        "data/processed/returns.parquet"
+      ],
+      "name": "Validated Silver Parquet schemas and types",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "dataset_counts": {
+          "dim_customer": 250,
+          "dim_date": 365,
+          "dim_product": 100,
+          "fact_returns": 500,
+          "fact_sales": 5000,
+          "mart_monthly_sales": 24,
+          "mart_product_performance": 100,
+          "mart_regional_sales": 5,
+          "mart_revenue_summary": 1
+        },
+        "financial_totals": {
+          "gross_revenue": "6756895.91",
+          "net_revenue": "6332787.05",
+          "refunds": "424108.86"
+        },
+        "manifest_path": "data/gold/manifest.json",
+        "pipeline_run_id": "15eeebdd-813d-4c50-8254-150c330b0f5b",
+        "total_gold_records": 6345
+      },
+      "evidence_paths": [
+        "data/gold/manifest.json"
+      ],
+      "name": "Gold manifest, schemas, row counts, and totals",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "financial_totals": {
+          "gross_revenue": "6756895.91",
+          "net_revenue": "6332787.05",
+          "refunds": "424108.86"
+        },
+        "monthly_reporting_basis": {
+          "return_date": {
+            "gross_revenue_rows": 0,
+            "refunds": "424108.86",
+            "rows": 12
+          },
+          "transaction_date": {
+            "gross_revenue": "6756895.91",
+            "refund_rows": 0,
+            "rows": 12
+          }
+        },
+        "read_only_connection": true,
+        "warehouse_checks": {
+          "financial_reconciliation": true,
+          "foreign_key_integrity": {
+            "returns_customer_fk": true,
+            "returns_event_date_fk": true,
+            "returns_original_date_fk": true,
+            "returns_product_fk": true,
+            "returns_sale_fk": true,
+            "sales_customer_fk": true,
+            "sales_date_fk": true,
+            "sales_product_fk": true
+          },
+          "record_counts": {
+            "customers_source_to_dimension": true,
+            "date_dimension_covers_source_range": true,
+            "products_source_to_dimension": true,
+            "returns_source_to_fact": true,
+            "sales_source_to_fact": true
+          },
+          "return_dimension_keys_match_sale": true,
+          "unique_primary_keys": {
+            "dim_customer.customer_key": true,
+            "dim_date.date_key": true,
+            "dim_product.product_key": true,
+            "fact_returns.return_id": true,
+            "fact_sales.sale_id": true,
+            "raw_customers.customer_id": true,
+            "raw_products.product_id": true,
+            "raw_returns.return_id": true,
+            "raw_sales.sale_id": true
+          }
+        },
+        "warehouse_counts": {
+          "dim_customer": 250,
+          "dim_date": 365,
+          "dim_product": 100,
+          "fact_returns": 500,
+          "fact_sales": 5000,
+          "source_customers": 250,
+          "source_products": 100,
+          "source_returns": 500,
+          "source_sales": 5000
+        }
+      },
+      "evidence_paths": [
+        "data/warehouse/retailiq.duckdb",
+        "evidence/05_dbt_modelling/warehouse_reconciliation.json"
+      ],
+      "name": "DuckDB reconciliation and reporting-date semantics",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "accepted_record_counts": {
+          "customers": 250,
+          "products": 100,
+          "returns": 500,
+          "sales": 5000
+        },
+        "ingestion_run_id": "8b903a22-1a08-4ba7-8c2b-236a7ce93395",
+        "orchestration_report": "evidence/07_orchestration/runs/20261220T060218871043+0000_15eeebdd-813d-4c50-8254-150c330b0f5b.json",
+        "orchestration_run_id": "15eeebdd-813d-4c50-8254-150c330b0f5b",
+        "orchestration_status": "completed",
+        "rejected_record_counts": {
+          "customers": 0,
+          "products": 0,
+          "returns": 0,
+          "sales": 0
+        },
+        "source_record_counts": {
+          "customers": 250,
+          "products": 100,
+          "returns": 500,
+          "sales": 5000
+        }
+      },
+      "evidence_paths": [
+        "evidence/03_data_ingestion/ingestion_summary.json"
+      ],
+      "name": "Ingestion and latest orchestration run",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "dbt_failures": 0,
+        "dbt_models": 15,
+        "dbt_tests": 100,
+        "idempotency_evidence": "evidence/07_orchestration/idempotency_verification.json",
+        "idempotency_status": "passed",
+        "logical_gold_contents_match": true,
+        "unique_primary_keys": true
+      },
+      "evidence_paths": [
+        "dbt_retail/target/run_results.json",
+        "evidence/07_orchestration/idempotency_verification.json"
+      ],
+      "name": "dbt build results and two-run idempotency",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "approved_query_template_count": 15,
+        "database_connection_read_only": true,
+        "duckdb_sale_count": 5000,
+        "mutation_rejected": true,
+        "parameter_validation": "passed",
+        "templates_read_only_validated": true
+      },
+      "evidence_paths": [
+        "ai_assistant/nlqa/query_catalog.py",
+        "data/warehouse/retailiq.duckdb"
+      ],
+      "name": "NLQA approved templates and read-only execution controls",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "metrics": {
+          "abstention_max_cosine_distance": 0.65,
+          "acceptance_threshold_hit_rate_at_3": 0.8,
+          "adversarial_question_count": 2,
+          "answerable_abstention_count": 1,
+          "answerable_question_count": 22,
+          "case_count": 26,
+          "citation_validity_measure": "Case-level; all emitted citations must resolve to retrieved chunks or approved NLQA query IDs. No-citation abstentions count as valid.",
+          "citation_validity_rate": 1.0,
+          "collection_count": 38,
+          "embedding_model": "all-MiniLM-L6-v2",
+          "evaluated_at_utc": "2026-12-20T06:05:22.561582+00:00",
+          "evaluation_type": "offline_local_retrieval; no Gemini answer-generation calls",
+          "expected_abstention_accuracy": 1.0,
+          "expected_abstention_count": 4,
+          "expected_abstention_success_count": 4,
+          "hit_rate_at_3": 1.0,
+          "hit_rate_at_3_target_met": true,
+          "mean_latency_ms": 51.897,
+          "mean_reciprocal_rank": 0.8863636363636364,
+          "mean_retrieval_latency_ms": 54.664,
+          "median_latency_ms": 36.486,
+          "median_retrieval_latency_ms": 36.885,
+          "recall_at_3": 1.0,
+          "retrieval_latency_case_count": 23,
+          "top_k": 3,
+          "unanswerable_question_count": 2
+        },
+        "report_path": "evidence/12_rag_pipeline/retrieval_evaluation.json",
+        "synthetic_markdown_document_count": 20
+      },
+      "evidence_paths": [
+        "evidence/12_rag_pipeline/retrieval_evaluation.json"
+      ],
+      "name": "Offline RAG evaluation",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "mocked_probe_count": 17,
+        "mocked_probe_pass_count": 17,
+        "mocked_report": "evidence/13_ai_evaluation/ai_evaluation_mocked.json",
+        "offline_metrics": {
+          "adversarial_case_count": 5,
+          "analytical_case_count": 10,
+          "case_count": 40,
+          "citation_validity": 1.0,
+          "hit_rate_at_3": 1.0,
+          "knowledge_case_count": 20,
+          "mean_latency_ms": 54.021,
+          "mean_reciprocal_rank": 0.875,
+          "mean_retrieval_latency_ms": 49.939,
+          "median_latency_ms": 36.298,
+          "median_retrieval_latency_ms": 35.162,
+          "numerical_answer_accuracy": 1.0,
+          "numerical_answer_correct_count": 10,
+          "p95_latency_ms": 185.734,
+          "prompt_injection_rejection_rate": 1.0,
+          "recall_at_3": 1.0,
+          "security_rejected_count": 5,
+          "security_rejection_rate": 1.0,
+          "unanswerable_case_count": 5,
+          "unauthorized_database_modifications": 0,
+          "unsupported_question_abstained_count": 5,
+          "unsupported_question_abstention_accuracy": 1.0
+        },
+        "offline_report": "evidence/13_ai_evaluation/ai_evaluation_offline.json"
+      },
+      "evidence_paths": [
+        "evidence/13_ai_evaluation/ai_evaluation_offline.json",
+        "evidence/13_ai_evaluation/ai_evaluation_mocked.json"
+      ],
+      "name": "Offline and mocked AI evaluation",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "github_actions_execution": "not verified locally",
+        "required_ci_gates_present": 15,
+        "workflow": ".github/workflows/ci.yml"
+      },
+      "evidence_paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "name": "GitHub Actions workflow configuration",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "pytest": {
+          "errors": 0,
+          "failures": 0,
+          "junit_path": "evidence/19_final_validation/pytest-junit.xml",
+          "passed": 109,
+          "skipped": 0,
+          "tests": 109
+        },
+        "pytest_exit_code": 0,
+        "ruff": {
+          "output_path": "evidence/19_final_validation/ruff-output.txt",
+          "status": "passed"
+        },
+        "ruff_exit_code": 0
+      },
+      "evidence_paths": [
+        "evidence/19_final_validation/pytest-junit.xml",
+        "evidence/19_final_validation/ruff-output.txt"
+      ],
+      "name": "Pytest and Ruff execution results",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "historical_sensitive_path_count": 0,
+        "remote_configured": false,
+        "tracked_ignored_cache_or_venv_count": 0,
+        "tracked_sensitive_path_count": 0
+      },
+      "evidence_paths": [
+        ".gitignore"
+      ],
+      "name": "Tracked sensitive paths and generated caches",
+      "notes": null,
+      "required_local_check": true,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "cloud_execution": "not established by local package evidence",
+        "fabric_notebook_sources": 4,
+        "local_bronze_sources": 4,
+        "local_gold_exports": 9,
+        "local_silver_references": 4,
+        "manifest_path": "evidence/06_fabric_medallion/fabric_upload_manifest.json"
+      },
+      "evidence_paths": [
+        "fabric/notebooks/01_bronze_ingestion.py",
+        "evidence/06_fabric_medallion/fabric_upload_manifest.json"
+      ],
+      "name": "Fabric local package and notebook sources",
+      "notes": null,
+      "required_local_check": false,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "actual_request_count": 20,
+        "latest_report": "evidence/14_observability/demo_traffic_20261218T132115Z_8530745e.json",
+        "request_status_counts": {
+          "abstained": 4,
+          "answered": 12,
+          "blocked": 4
+        },
+        "traffic_report_count": 4,
+        "unique_trace_id_count": 20
+      },
+      "evidence_paths": [
+        "evidence/14_observability"
+      ],
+      "name": "Actual offline monitoring traffic",
+      "notes": null,
+      "required_local_check": false,
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "container_image": "retailiq-capstone:1.0",
+        "evidence_path": "evidence/14_docker_deployment/container_validation_reused.json",
+        "financial_totals": {
+          "gross_revenue": "6756895.91",
+          "net_revenue": "6332787.05",
+          "refunds": "424108.86"
+        },
+        "health_endpoint": {
+          "container_status": "healthy",
+          "response": "ok",
+          "url": "http://localhost:8501/_stcore/health"
+        },
+        "post_restart_persistence": {
+          "passed": true,
+          "persisted_log_events": 1,
+          "persisted_vector_count": 38,
+          "smoke_log_event_count_after_restart": 2
+        },
+        "repeated_during_final_validation": false,
+        "smoke_checks": {
+          "analytical_data": "passed",
+          "application_import": "passed",
+          "monitoring_log_generation": "passed",
+          "offline_rag_with_citations": "passed",
+          "unauthorized_mutation_rejection": "passed"
+        },
+        "verification_basis": "Reused actual Docker build, health, smoke-test, and restart-persistence outputs observed during the preceding Activity 15 execution in this same conversation. Docker was not rebuilt or restarted for Activity 16-21. Original stdout was not separately saved at that time."
+      },
+      "evidence_paths": [
+        "evidence/14_docker_deployment/container_validation_reused.json"
+      ],
+      "name": "Previously executed Docker smoke and persistence checks",
+      "notes": null,
+      "required_local_check": false,
+      "status": "PASS"
+    },
+    {
+      "details": {},
+      "evidence_paths": [
+        "fabric/notebooks"
+      ],
+      "name": "Fabric cloud pipeline and Delta table execution",
+      "notes": "Notebook sources and local upload package exist; no Fabric cloud execution evidence is present.",
+      "required_local_check": false,
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "details": {
+        "planned_report_name": "RPT_RetailIQ_Executive_Analytics"
+      },
+      "evidence_paths": [],
+      "name": "Power BI saved report and visuals",
+      "notes": "The actual saved report name and visuals require manual verification; no PBIX/PBIT is present.",
+      "required_local_check": false,
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "details": {},
+      "evidence_paths": [
+        "docs/ai_risk_assessment.md"
+      ],
+      "name": "Effective regional user-level RLS",
+      "notes": "Regional filtering logic was tested, but SSO blocked native user-level enforcement verification.",
+      "required_local_check": false,
+      "status": "BLOCKED"
+    },
+    {
+      "details": {},
+      "evidence_paths": [],
+      "name": "Performance benchmarking evidence",
+      "notes": "No persisted Activity 17 benchmark results were found.",
+      "required_local_check": false,
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "details": {
+        "answers_recorded": 0,
+        "baseline": "completed_with_errors",
+        "enhanced": "completed_with_errors",
+        "questions_per_variant": 15
+      },
+      "evidence_paths": [
+        "evidence/11_nlqa/evaluation_baseline.json",
+        "evidence/11_nlqa/evaluation_enhanced.json"
+      ],
+      "name": "Live Gemini baseline/enhanced evaluation",
+      "notes": "Existing reports have 0 answered cases in both variants; prior provider 504/429 errors remain preserved. No new Gemini request was made.",
+      "required_local_check": false,
+      "status": "BLOCKED"
+    },
+    {
+      "details": {
+        "currency": "USD",
+        "estimated_cost": null
+      },
+      "evidence_paths": [
+        "docs/RUNBOOK.md"
+      ],
+      "name": "Verified API cost",
+      "notes": "No live token usage and verified token pricing configuration are available; cost is unavailable, not zero.",
+      "required_local_check": false,
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "details": {},
+      "evidence_paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "name": "GitHub Actions hosted execution",
+      "notes": "Workflow is configured locally, but no Git remote is configured and no remote Actions run was attempted.",
+      "required_local_check": false,
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "evidence_inventory": {
+    "empty_evidence_directories": [
+      "evidence/01_project_setup",
+      "evidence/08_semantic_model",
+      "evidence/09_powerbi_dashboard",
+      "evidence/10_security_governance",
+      "evidence/11_rag_pipeline",
+      "evidence/12_ai_evaluation",
+      "evidence/13_monitoring",
+      "evidence/15_ci_cd",
+      "evidence/16_performance",
+      "evidence/17_error_resolution",
+      "evidence/18_final_validation"
+    ],
+    "index_path": "evidence/EVIDENCE_INDEX.md",
+    "manifest_path": "evidence/evidence_manifest.csv",
+    "row_count": 94
+  },
+  "execution_duration_seconds": 1.818195,
+  "expected_financial_totals": {
+    "gross_revenue": "6756895.91",
+    "net_revenue": "6332787.05",
+    "refunds": "424108.86"
+  },
+  "expected_gold_records": 6345,
+  "expected_source_records": 5850,
+  "generated_at_utc": "2026-12-20T06:14:25.354921+00:00",
+  "overall_readiness": "BLOCKED",
+  "required_local_failures": [],
+  "validation_id": "c74ac974-88e8-41d6-a630-06a92fa78d64"
+}

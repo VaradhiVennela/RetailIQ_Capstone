@@ -1,0 +1,30 @@
+{
+  "reference_generation": {
+    "financial_totals": {
+      "gross_revenue": "6756895.91",
+      "net_revenue": "6332787.05",
+      "refunds": "424108.86"
+    },
+    "generated_documents": [
+      "data/knowledge_base/generated/gold_financial_summary.md",
+      "data/knowledge_base/generated/gold_regional_summary.md"
+    ],
+    "pipeline_run_id": "15eeebdd-813d-4c50-8254-150c330b0f5b",
+    "source_record_counts": {
+      "mart_regional_sales": 5,
+      "mart_revenue_summary": 1
+    },
+    "successful_pipeline_status": "completed",
+    "updated_documents": 0
+  },
+  "vector_ingestion": {
+    "chunks_added": 0,
+    "chunks_removed": 2,
+    "chunks_seen": 38,
+    "chunks_unchanged": 36,
+    "chunks_updated": 2,
+    "collection_count": 38,
+    "collection_name": "retailiq_knowledge",
+    "documents_seen": 22
+  }
+}

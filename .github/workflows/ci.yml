@@ -1,0 +1,138 @@
+name: RetailIQ CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retailiq-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Offline validation and container smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python and pinned uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.2"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            pyproject.toml
+
+      - name: Install locked dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Create CI evidence directory
+        run: mkdir -p evidence/19_final_validation
+
+      - name: Run Ruff
+        shell: bash
+        run: |
+          set -o pipefail
+          uv run ruff check . \
+            | tee evidence/19_final_validation/ruff-output.txt
+
+      - name: Generate deterministic synthetic sources
+        run: uv run python scripts/generate_data.py
+
+      - name: Run ETL, dbt, reconciliation, and Gold publication
+        shell: bash
+        run: |
+          set -o pipefail
+          uv run python -m orchestration.pipeline \
+            | tee evidence/19_final_validation/orchestration-output.json
+
+      - name: Run tests
+        shell: bash
+        run: |
+          set -o pipefail
+          uv run python -m pytest -q \
+            --junitxml=evidence/19_final_validation/pytest-junit.xml \
+            | tee evidence/19_final_validation/pytest-output.txt
+
+      - name: Build and ingest the knowledge base
+        run: |
+          uv run python scripts/build_knowledge_base.py
+          uv run python scripts/ingest_rag.py
+
+      - name: Run offline retrieval evaluation and enforce its target
+        run: |
+          uv run python scripts/evaluate_rag.py
+          uv run python -c "import json; from pathlib import Path; report=json.loads(Path('evidence/12_rag_pipeline/retrieval_evaluation.json').read_text(encoding='utf-8')); metrics=report['metrics']; target=metrics['acceptance_threshold_hit_rate_at_3']; actual=metrics['hit_rate_at_3']; print(f'Hit Rate@3: {actual:.4f} (required >= {target:.2f})'); raise SystemExit(0 if actual >= target else 1)"
+
+      - name: Run deterministic offline AI acceptance evaluation
+        run: uv run python scripts/run_ai_evaluation.py --mode offline
+
+      - name: Build container image
+        run: docker compose build
+
+      - name: Start container and wait for health
+        shell: bash
+        run: |
+          docker compose up -d --wait --wait-timeout 300
+          health_status="$(docker inspect --format='{{.State.Health.Status}}' retailiq-app)"
+          test "$health_status" = "healthy"
+          printf '{"status":"%s","container":"retailiq-app"}\n' "$health_status" \
+            > evidence/19_final_validation/docker-health.json
+
+      - name: Run container smoke test
+        shell: bash
+        run: |
+          set -o pipefail
+          docker compose exec -T retailiq \
+            python scripts/container_smoke_test.py --save-persistence-baseline \
+            | tee evidence/19_final_validation/docker-smoke-before-restart.json
+
+      - name: Verify container persistence after restart
+        shell: bash
+        run: |
+          set -o pipefail
+          docker compose restart retailiq
+          docker compose up -d --wait --wait-timeout 300
+          docker compose exec -T retailiq \
+            python scripts/container_smoke_test.py --verify-persistence \
+            | tee evidence/19_final_validation/docker-smoke-after-restart.json
+
+      - name: Run final validation and inventory
+        run: uv run python scripts/final_validation.py
+
+      - name: Capture container logs on failure
+        if: failure()
+        run: docker compose logs --no-color retailiq > evidence/19_final_validation/docker-logs.txt
+
+      - name: Stop and remove CI containers and volumes
+        if: always()
+        run: docker compose down --volumes --remove-orphans
+
+      - name: Upload test and evaluation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retailiq-ci-evidence-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            evidence/02_data_sources/**
+            evidence/03_data_ingestion/**
+            evidence/05_dbt_modelling/**
+            evidence/06_fabric_medallion/**
+            evidence/07_orchestration/**
+            evidence/11_nlqa/**
+            evidence/12_rag_pipeline/**
+            evidence/13_ai_evaluation/**
+            evidence/14_observability/**
+            evidence/19_final_validation/**

@@ -1,0 +1,1078 @@
+{
+  "configuration": {
+    "evaluation_dataset": [
+      {
+        "expected_parameters": {},
+        "expected_query_id": "gross_revenue_total",
+        "question": "What was total gross revenue across the full dataset?",
+        "question_id": "revenue-gross-lifetime"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "refunds_total",
+        "question": "How much was refunded in total, using return dates?",
+        "question_id": "revenue-refunds-lifetime"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "net_revenue_lifetime",
+        "question": "What was lifetime net revenue after refunds?",
+        "question_id": "revenue-net-lifetime"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "sales_transaction_count",
+        "question": "How many sales transactions were recorded?",
+        "question_id": "sales-transaction-count"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "unique_purchasing_customers",
+        "question": "How many distinct customers made a purchase?",
+        "question_id": "customer-count"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "top_customer_by_gross_revenue",
+        "question": "Which customer generated the highest gross sales revenue?",
+        "question_id": "customer-top-revenue"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "top_product_by_gross_revenue",
+        "question": "Which product had the highest gross revenue?",
+        "question_id": "product-top-revenue"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "top_product_by_gross_profit",
+        "question": "Which product generated the highest gross profit before returns?",
+        "question_id": "product-top-profit"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "top_region_by_gross_revenue",
+        "question": "Which region had the highest transaction-date gross revenue?",
+        "question_id": "region-top-revenue"
+      },
+      {
+        "expected_parameters": {
+          "region": "North"
+        },
+        "expected_query_id": "gross_revenue_by_region",
+        "question": "What was gross sales revenue in the North region?",
+        "question_id": "region-north-revenue"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "total_units_sold",
+        "question": "How many product units were sold?",
+        "question_id": "quantity-sold"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "total_units_returned",
+        "question": "How many product units were returned?",
+        "question_id": "quantity-returned"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "overall_return_rate_by_quantity",
+        "question": "What was the overall return rate by quantity?",
+        "question_id": "return-rate-quantity"
+      },
+      {
+        "expected_parameters": {
+          "month": "2025-11"
+        },
+        "expected_query_id": "monthly_gross_revenue",
+        "question": "What was gross sales revenue for November 2025 by transaction date?",
+        "question_id": "monthly-sales-november"
+      },
+      {
+        "expected_parameters": {
+          "month": "2025-12"
+        },
+        "expected_query_id": "monthly_refunds",
+        "question": "How much was refunded in December 2025 by return event date?",
+        "question_id": "monthly-refunds-december"
+      }
+    ],
+    "expected_answers": {
+      "customer-count": [
+        {
+          "customer_count": 250
+        }
+      ],
+      "customer-top-revenue": [
+        {
+          "customer_id": "C0147",
+          "customer_segment": "Standard",
+          "gross_revenue": "47682.59"
+        }
+      ],
+      "monthly-refunds-december": [
+        {
+          "reporting_basis": "return_date",
+          "total_refunds": "123425.89"
+        }
+      ],
+      "monthly-sales-november": [
+        {
+          "gross_revenue": "721749.78",
+          "reporting_basis": "transaction_date"
+        }
+      ],
+      "product-top-profit": [
+        {
+          "gross_profit_before_returns": "135902.40",
+          "product_id": "P0088",
+          "product_name": "Synthetic Home Item 088"
+        }
+      ],
+      "product-top-revenue": [
+        {
+          "gross_revenue_transaction_date": "164749.20",
+          "product_id": "P0067",
+          "product_name": "Synthetic Toys Item 067"
+        }
+      ],
+      "quantity-returned": [
+        {
+          "total_returned_quantity": 1706
+        }
+      ],
+      "quantity-sold": [
+        {
+          "total_sales_quantity": 27469
+        }
+      ],
+      "region-north-revenue": [
+        {
+          "gross_revenue": "1307288.56",
+          "region": "North"
+        }
+      ],
+      "region-top-revenue": [
+        {
+          "gross_revenue_transaction_date": "1491506.54",
+          "region": "South"
+        }
+      ],
+      "return-rate-quantity": [
+        {
+          "return_rate_by_quantity": 0.0621063745
+        }
+      ],
+      "revenue-gross-lifetime": [
+        {
+          "gross_revenue": "6756895.91"
+        }
+      ],
+      "revenue-net-lifetime": [
+        {
+          "net_revenue": "6332787.05"
+        }
+      ],
+      "revenue-refunds-lifetime": [
+        {
+          "total_refunds": "424108.86"
+        }
+      ],
+      "sales-transaction-count": [
+        {
+          "sale_count": 5000
+        }
+      ]
+    },
+    "generation_configuration": {
+      "http_timeout_ms": 30000,
+      "max_total_attempts": 2,
+      "response_json_schema": "QuerySelection.model_json_schema(), without unsupported additionalProperties",
+      "response_mime_type": "application/json",
+      "retry_policy": "transient failures only",
+      "temperature": 0
+    },
+    "metadata": {
+      "tables": {
+        "dim_customer": {
+          "columns": [
+            {
+              "name": "customer_key",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "customer_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "customer_segment",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "city",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "region",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "join_date",
+              "type": "DATE"
+            }
+          ]
+        },
+        "dim_date": {
+          "columns": [
+            {
+              "name": "date_key",
+              "type": "INTEGER"
+            },
+            {
+              "name": "date_day",
+              "type": "DATE"
+            },
+            {
+              "name": "day_of_month",
+              "type": "INTEGER"
+            },
+            {
+              "name": "day_of_week",
+              "type": "INTEGER"
+            },
+            {
+              "name": "day_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "month_number",
+              "type": "INTEGER"
+            },
+            {
+              "name": "month_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "quarter_number",
+              "type": "INTEGER"
+            },
+            {
+              "name": "year_number",
+              "type": "INTEGER"
+            },
+            {
+              "name": "day_of_year",
+              "type": "INTEGER"
+            },
+            {
+              "name": "is_weekend",
+              "type": "BOOLEAN"
+            }
+          ]
+        },
+        "dim_product": {
+          "columns": [
+            {
+              "name": "product_key",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "product_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "product_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "category",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "unit_price",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "unit_cost",
+              "type": "DECIMAL(18,2)"
+            }
+          ]
+        },
+        "fact_returns": {
+          "columns": [
+            {
+              "name": "return_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "sale_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "return_date_key",
+              "type": "INTEGER"
+            },
+            {
+              "name": "return_date",
+              "type": "DATE"
+            },
+            {
+              "name": "original_sale_date_key",
+              "type": "INTEGER"
+            },
+            {
+              "name": "original_sale_date",
+              "type": "DATE"
+            },
+            {
+              "name": "customer_key",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "product_key",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "return_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "refund_amount",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "return_reason",
+              "type": "VARCHAR"
+            }
+          ]
+        },
+        "fact_sales": {
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "date_key",
+              "type": "INTEGER"
+            },
+            {
+              "name": "sale_date",
+              "type": "DATE"
+            },
+            {
+              "name": "customer_key",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "product_key",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "unit_price",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "gross_revenue",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "sales_cost",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "gross_profit_before_returns",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "payment_method",
+              "type": "VARCHAR"
+            }
+          ]
+        },
+        "mart_monthly_sales": {
+          "columns": [
+            {
+              "name": "period_start_date",
+              "type": "DATE"
+            },
+            {
+              "name": "reporting_basis",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "gross_revenue",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "total_refunds",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "total_sales_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "total_returned_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "return_rate_by_quantity",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "gross_profit_before_returns",
+              "type": "DECIMAL(18,2)"
+            }
+          ]
+        },
+        "mart_product_performance": {
+          "columns": [
+            {
+              "name": "product_key",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "product_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "product_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "category",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "unit_price",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "unit_cost",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "gross_revenue_transaction_date",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "total_refunds_return_date",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "total_sales_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "total_returned_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "return_rate_by_quantity",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "gross_profit_before_returns",
+              "type": "DECIMAL(18,2)"
+            }
+          ]
+        },
+        "mart_regional_sales": {
+          "columns": [
+            {
+              "name": "region",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "gross_revenue_transaction_date",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "total_refunds_return_date",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "total_sales_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "total_returned_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "return_rate_by_quantity",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "gross_profit_before_returns",
+              "type": "DECIMAL(18,2)"
+            }
+          ]
+        },
+        "mart_revenue_summary": {
+          "columns": [
+            {
+              "name": "sale_count",
+              "type": "BIGINT"
+            },
+            {
+              "name": "return_count",
+              "type": "BIGINT"
+            },
+            {
+              "name": "gross_revenue_transaction_date",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "total_refunds_return_date",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "net_revenue_lifetime",
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "name": "total_sales_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "total_returned_quantity",
+              "type": "BIGINT"
+            },
+            {
+              "name": "return_rate_by_quantity",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "gross_profit_before_returns",
+              "type": "DECIMAL(18,2)"
+            }
+          ]
+        }
+      },
+      "variant": "baseline"
+    },
+    "metadata_variant": "baseline",
+    "model": "gemini-3.8-flash",
+    "query_catalog_version": "fixed-v1",
+    "scoring_method": "all 15 questions; errors and unanswered count incorrect"
+  },
+  "configuration_fingerprint": "496be5fafd5932201e275750c96fd66d2eb16ba7f6d534e7d3e3c1453af2ae6c",
+  "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m18.017961203s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80538s'}]}}",
+  "evaluation_dataset": "evaluation/nlqa_questions.json",
+  "evaluation_status": "completed_with_errors",
+  "expected_answers_source": "Independently calculated from validated DuckDB fact and dimension tables.",
+  "generation_configuration": {
+    "http_timeout_ms": 30000,
+    "max_total_attempts": 2,
+    "response_json_schema": "QuerySelection.model_json_schema(), without unsupported additionalProperties",
+    "response_mime_type": "application/json",
+    "retry_policy": "transient failures only",
+    "temperature": 0
+  },
+  "metadata_variant": "baseline",
+  "metrics": {
+    "answered_count": 0,
+    "correct_query_selection_count": 0,
+    "evaluation_status": "completed_with_errors",
+    "failed_count": 15,
+    "mean_latency_ms": 1296.743,
+    "median_latency_ms": 1283.016,
+    "numerical_answer_accuracy_pct": 0.0,
+    "numerically_correct_count": 0,
+    "query_selection_accuracy_pct": 0.0,
+    "question_count": 15,
+    "sql_execution_success_count": 0,
+    "sql_execution_success_pct": 0.0,
+    "token_usage": {
+      "observed_response_count": {
+        "candidate_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "totals": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      }
+    },
+    "unanswered_count": 15,
+    "unsupported_count": 0
+  },
+  "model": "gemini-3.8-flash",
+  "query_catalog_version": "fixed-v1",
+  "results": [
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m18.017961203s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80538s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue": "6756895.91"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "gross_revenue_total",
+      "latency_ms": 1460.183,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was total gross revenue across the full dataset?",
+      "question_id": "revenue-gross-lifetime",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m16.541958678s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80536s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "total_refunds": "424108.86"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "refunds_total",
+      "latency_ms": 1461.772,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How much was refunded in total, using return dates?",
+      "question_id": "revenue-refunds-lifetime",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m15.301537533s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80535s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "net_revenue": "6332787.05"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "net_revenue_lifetime",
+      "latency_ms": 1242.3,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was lifetime net revenue after refunds?",
+      "question_id": "revenue-net-lifetime",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m13.998072129s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80533s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "sale_count": 5000
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "sales_transaction_count",
+      "latency_ms": 1294.988,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How many sales transactions were recorded?",
+      "question_id": "sales-transaction-count",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m12.742845282s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80532s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "customer_count": 250
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "unique_purchasing_customers",
+      "latency_ms": 1253.573,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How many distinct customers made a purchase?",
+      "question_id": "customer-count",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m11.480616601s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80531s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "customer_id": "C0147",
+          "customer_segment": "Standard",
+          "gross_revenue": "47682.59"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "top_customer_by_gross_revenue",
+      "latency_ms": 1242.815,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "Which customer generated the highest gross sales revenue?",
+      "question_id": "customer-top-revenue",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m10.208996231s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80530s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue_transaction_date": "164749.20",
+          "product_id": "P0067",
+          "product_name": "Synthetic Toys Item 067"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "top_product_by_gross_revenue",
+      "latency_ms": 1273.327,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "Which product had the highest gross revenue?",
+      "question_id": "product-top-revenue",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m8.895385452s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80528s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_profit_before_returns": "135902.40",
+          "product_id": "P0088",
+          "product_name": "Synthetic Home Item 088"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "top_product_by_gross_profit",
+      "latency_ms": 1302.747,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "Which product generated the highest gross profit before returns?",
+      "question_id": "product-top-profit",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m7.643372306s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80527s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue_transaction_date": "1491506.54",
+          "region": "South"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "top_region_by_gross_revenue",
+      "latency_ms": 1255.469,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "Which region had the highest transaction-date gross revenue?",
+      "question_id": "region-top-revenue",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m6.378773202s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80526s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue": "1307288.56",
+          "region": "North"
+        }
+      ],
+      "expected_parameters": {
+        "region": "North"
+      },
+      "expected_query_id": "gross_revenue_by_region",
+      "latency_ms": 1257.364,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was gross sales revenue in the North region?",
+      "question_id": "region-north-revenue",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m5.077509739s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80525s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "total_sales_quantity": 27469
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "total_units_sold",
+      "latency_ms": 1283.016,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How many product units were sold?",
+      "question_id": "quantity-sold",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m3.846048711s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80523s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "total_returned_quantity": 1706
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "total_units_returned",
+      "latency_ms": 1219.445,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How many product units were returned?",
+      "question_id": "quantity-returned",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m2.554716849s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80522s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "return_rate_by_quantity": 0.0621063745
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "overall_return_rate_by_quantity",
+      "latency_ms": 1283.664,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was the overall return rate by quantity?",
+      "question_id": "return-rate-quantity",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h22m1.259999745s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80521s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue": "721749.78",
+          "reporting_basis": "transaction_date"
+        }
+      ],
+      "expected_parameters": {
+        "month": "2025-11"
+      },
+      "expected_query_id": "monthly_gross_revenue",
+      "latency_ms": 1291.877,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was gross sales revenue for November 2025 by transaction date?",
+      "question_id": "monthly-sales-november",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "error": "Gemini query selection failed after 2 attempt(s): ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h21m59.92469583s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80519s'}]}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "reporting_basis": "return_date",
+          "total_refunds": "123425.89"
+        }
+      ],
+      "expected_parameters": {
+        "month": "2025-12"
+      },
+      "expected_query_id": "monthly_refunds",
+      "latency_ms": 1328.609,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How much was refunded in December 2025 by return event date?",
+      "question_id": "monthly-refunds-december",
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    }
+  ]
+}

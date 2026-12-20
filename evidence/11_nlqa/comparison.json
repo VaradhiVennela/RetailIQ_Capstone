@@ -1,0 +1,76 @@
+{
+  "accuracy_difference_is_provisional": false,
+  "accuracy_improvement_percentage_points": 0.0,
+  "after_accuracy_pct": 0.0,
+  "baseline": {
+    "answered_count": 0,
+    "correct_query_selection_count": 0,
+    "evaluation_status": "completed_with_errors",
+    "failed_count": 15,
+    "mean_latency_ms": 1296.743,
+    "median_latency_ms": 1283.016,
+    "numerical_answer_accuracy_pct": 0.0,
+    "numerically_correct_count": 0,
+    "query_selection_accuracy_pct": 0.0,
+    "question_count": 15,
+    "sql_execution_success_count": 0,
+    "sql_execution_success_pct": 0.0,
+    "token_usage": {
+      "observed_response_count": {
+        "candidate_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "totals": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      }
+    },
+    "unanswered_count": 15,
+    "unsupported_count": 0
+  },
+  "before_accuracy_pct": 0.0,
+  "comparison_status": "completed",
+  "enhanced": {
+    "answered_count": 0,
+    "correct_query_selection_count": 0,
+    "evaluation_status": "completed_with_errors",
+    "failed_count": 15,
+    "mean_latency_ms": 1294.393,
+    "median_latency_ms": 1267.654,
+    "numerical_answer_accuracy_pct": 0.0,
+    "numerically_correct_count": 0,
+    "query_selection_accuracy_pct": 0.0,
+    "question_count": 15,
+    "sql_execution_success_count": 0,
+    "sql_execution_success_pct": 0.0,
+    "token_usage": {
+      "observed_response_count": {
+        "candidate_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "totals": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      }
+    },
+    "unanswered_count": 15,
+    "unsupported_count": 0
+  },
+  "error": null,
+  "evaluation_dataset": "evaluation/nlqa_questions.json",
+  "generation_configuration": {
+    "http_timeout_ms": 30000,
+    "max_total_attempts": 2,
+    "response_json_schema": "QuerySelection.model_json_schema(), without unsupported additionalProperties",
+    "response_mime_type": "application/json",
+    "retry_policy": "transient failures only",
+    "temperature": 0
+  },
+  "metadata_only_experiment_change": true,
+  "model": "gemini-3.8-flash",
+  "query_catalog_version": "fixed-v1"
+}

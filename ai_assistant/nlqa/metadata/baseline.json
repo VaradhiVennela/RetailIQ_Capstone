@@ -1,0 +1,122 @@
+{
+  "variant": "baseline",
+  "tables": {
+    "dim_customer": {
+      "columns": [
+        {"name": "customer_key", "type": "VARCHAR"},
+        {"name": "customer_id", "type": "VARCHAR"},
+        {"name": "customer_segment", "type": "VARCHAR"},
+        {"name": "city", "type": "VARCHAR"},
+        {"name": "region", "type": "VARCHAR"},
+        {"name": "join_date", "type": "DATE"}
+      ]
+    },
+    "dim_date": {
+      "columns": [
+        {"name": "date_key", "type": "INTEGER"},
+        {"name": "date_day", "type": "DATE"},
+        {"name": "day_of_month", "type": "INTEGER"},
+        {"name": "day_of_week", "type": "INTEGER"},
+        {"name": "day_name", "type": "VARCHAR"},
+        {"name": "month_number", "type": "INTEGER"},
+        {"name": "month_name", "type": "VARCHAR"},
+        {"name": "quarter_number", "type": "INTEGER"},
+        {"name": "year_number", "type": "INTEGER"},
+        {"name": "day_of_year", "type": "INTEGER"},
+        {"name": "is_weekend", "type": "BOOLEAN"}
+      ]
+    },
+    "dim_product": {
+      "columns": [
+        {"name": "product_key", "type": "VARCHAR"},
+        {"name": "product_id", "type": "VARCHAR"},
+        {"name": "product_name", "type": "VARCHAR"},
+        {"name": "category", "type": "VARCHAR"},
+        {"name": "unit_price", "type": "DECIMAL(18,2)"},
+        {"name": "unit_cost", "type": "DECIMAL(18,2)"}
+      ]
+    },
+    "fact_returns": {
+      "columns": [
+        {"name": "return_id", "type": "VARCHAR"},
+        {"name": "sale_id", "type": "VARCHAR"},
+        {"name": "return_date_key", "type": "INTEGER"},
+        {"name": "return_date", "type": "DATE"},
+        {"name": "original_sale_date_key", "type": "INTEGER"},
+        {"name": "original_sale_date", "type": "DATE"},
+        {"name": "customer_key", "type": "VARCHAR"},
+        {"name": "product_key", "type": "VARCHAR"},
+        {"name": "return_quantity", "type": "BIGINT"},
+        {"name": "refund_amount", "type": "DECIMAL(18,2)"},
+        {"name": "return_reason", "type": "VARCHAR"}
+      ]
+    },
+    "fact_sales": {
+      "columns": [
+        {"name": "sale_id", "type": "VARCHAR"},
+        {"name": "date_key", "type": "INTEGER"},
+        {"name": "sale_date", "type": "DATE"},
+        {"name": "customer_key", "type": "VARCHAR"},
+        {"name": "product_key", "type": "VARCHAR"},
+        {"name": "quantity", "type": "BIGINT"},
+        {"name": "unit_price", "type": "DECIMAL(18,2)"},
+        {"name": "gross_revenue", "type": "DECIMAL(18,2)"},
+        {"name": "sales_cost", "type": "DECIMAL(18,2)"},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)"},
+        {"name": "payment_method", "type": "VARCHAR"}
+      ]
+    },
+    "mart_monthly_sales": {
+      "columns": [
+        {"name": "period_start_date", "type": "DATE"},
+        {"name": "reporting_basis", "type": "VARCHAR"},
+        {"name": "gross_revenue", "type": "DECIMAL(18,2)"},
+        {"name": "total_refunds", "type": "DECIMAL(18,2)"},
+        {"name": "total_sales_quantity", "type": "BIGINT"},
+        {"name": "total_returned_quantity", "type": "BIGINT"},
+        {"name": "return_rate_by_quantity", "type": "DOUBLE"},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)"}
+      ]
+    },
+    "mart_product_performance": {
+      "columns": [
+        {"name": "product_key", "type": "VARCHAR"},
+        {"name": "product_id", "type": "VARCHAR"},
+        {"name": "product_name", "type": "VARCHAR"},
+        {"name": "category", "type": "VARCHAR"},
+        {"name": "unit_price", "type": "DECIMAL(18,2)"},
+        {"name": "unit_cost", "type": "DECIMAL(18,2)"},
+        {"name": "gross_revenue_transaction_date", "type": "DECIMAL(18,2)"},
+        {"name": "total_refunds_return_date", "type": "DECIMAL(18,2)"},
+        {"name": "total_sales_quantity", "type": "BIGINT"},
+        {"name": "total_returned_quantity", "type": "BIGINT"},
+        {"name": "return_rate_by_quantity", "type": "DOUBLE"},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)"}
+      ]
+    },
+    "mart_regional_sales": {
+      "columns": [
+        {"name": "region", "type": "VARCHAR"},
+        {"name": "gross_revenue_transaction_date", "type": "DECIMAL(18,2)"},
+        {"name": "total_refunds_return_date", "type": "DECIMAL(18,2)"},
+        {"name": "total_sales_quantity", "type": "BIGINT"},
+        {"name": "total_returned_quantity", "type": "BIGINT"},
+        {"name": "return_rate_by_quantity", "type": "DOUBLE"},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)"}
+      ]
+    },
+    "mart_revenue_summary": {
+      "columns": [
+        {"name": "sale_count", "type": "BIGINT"},
+        {"name": "return_count", "type": "BIGINT"},
+        {"name": "gross_revenue_transaction_date", "type": "DECIMAL(18,2)"},
+        {"name": "total_refunds_return_date", "type": "DECIMAL(18,2)"},
+        {"name": "net_revenue_lifetime", "type": "DECIMAL(18,2)"},
+        {"name": "total_sales_quantity", "type": "BIGINT"},
+        {"name": "total_returned_quantity", "type": "BIGINT"},
+        {"name": "return_rate_by_quantity", "type": "DOUBLE"},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)"}
+      ]
+    }
+  }
+}

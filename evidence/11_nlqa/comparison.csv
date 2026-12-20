@@ -1,0 +1,4 @@
+metadata_variant,evaluation_status,accuracy_pct,query_selection_accuracy_pct,sql_execution_success_pct,failed_count,unsupported_count,unanswered_count,mean_latency_ms,median_latency_ms,total_tokens
+baseline,completed_with_errors,0.0,0.0,0.0,15,0,15,1296.743,1283.016,
+enhanced,completed_with_errors,0.0,0.0,0.0,15,0,15,1294.393,1267.654,
+improvement_percentage_points,completed,0.0,,,,,,,,

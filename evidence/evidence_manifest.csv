@@ -1,0 +1,95 @@
+evidence_id,activity,requirement,relative_file_path,description,verification_status,missing_evidence_notes
+E0001,01,Python project setup and dependency lock,evidence/01_project_setup/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0002,02,Synthetic source data and generation evidence,evidence/02_data_sources/data_generation_summary.json,Data generation summary,PASS,
+E0003,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/ingestion_output.txt,Ingestion output,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0004,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/ingestion_summary.json,Ingestion summary,PASS,
+E0005,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T103721214132+0000_6cf895db-6277-421c-821f-2a25385a1119.json,20261216t103721214132+0000 6cf895db 6277 421c 821f 2a25385a1119,PASS,
+E0006,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T104109982418+0000_03b05c9d-56ed-410f-b255-1f5632bbc317.json,20261216t104109982418+0000 03b05c9d 56ed 410f b255 1f5632bbc317,PASS,
+E0007,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T104110968505+0000_2ff8113a-64a1-4fff-b0f7-258508fb85a3.json,20261216t104110968505+0000 2ff8113a 64a1 4fff b0f7 258508fb85a3,PASS,
+E0008,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T105002115052+0000_daae9158-88cb-41f7-8154-9aa32efd907f.json,20261216t105002115052+0000 daae9158 88cb 41f7 8154 9aa32efd907f,PASS,
+E0009,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T105203350543+0000_8927323f-f344-49f3-b038-70398e75acbe.json,20261216t105203350543+0000 8927323f f344 49f3 b038 70398e75acbe,PASS,
+E0010,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T113839319791+0000_054cfb5c-80b9-4d41-a779-ea3e7ac40b92.json,20261216t113839319791+0000 054cfb5c 80b9 4d41 a779 ea3e7ac40b92,PASS,
+E0011,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T114502840898+0000_453932fd-b133-4a7d-9227-746edd18275e.json,20261216t114502840898+0000 453932fd b133 4a7d 9227 746edd18275e,PASS,
+E0012,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T114548089285+0000_2426dbfd-9c42-44a6-b46e-8e3782f85ef0.json,20261216t114548089285+0000 2426dbfd 9c42 44a6 b46e 8e3782f85ef0,PASS,
+E0013,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T115220931862+0000_22d6e897-ed6f-4173-8bd3-bf973e03ade0.json,20261216t115220931862+0000 22d6e897 ed6f 4173 8bd3 bf973e03ade0,PASS,
+E0014,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T115328655417+0000_cd033c46-580f-4300-a3cb-9b7f4fc9e3c9.json,20261216t115328655417+0000 cd033c46 580f 4300 a3cb 9b7f4fc9e3c9,PASS,
+E0015,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261216T115348211235+0000_00a12514-6f1b-497e-ad17-ab51bde2eefd.json,20261216t115348211235+0000 00a12514 6f1b 497e ad17 ab51bde2eefd,PASS,
+E0016,03,"Source ingestion, validation, quarantine, and audit",evidence/03_data_ingestion/runs/20261220T060220470172+0000_8b903a22-1a08-4ba7-8c2b-236a7ce93395.json,20261220t060220470172+0000 8b903a22 1a08 4ba7 8c2b 236a7ce93395,PASS,
+E0017,04,Automated data-quality tests,evidence/04_data_quality/pytest_results.txt,Pytest results,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0018,05,"DuckDB, dbt models, tests, and reconciliation",evidence/05_dbt_modelling/warehouse_reconciliation.json,Warehouse reconciliation,PASS,
+E0019,06,Fabric integration package and notebook sources,evidence/06_fabric_medallion/fabric_upload_manifest.json,Fabric upload manifest,PASS,
+E0020,07,Pipeline orchestration and idempotency,evidence/07_orchestration/idempotency_verification.json,Idempotency verification,PASS,
+E0021,07,Pipeline orchestration and idempotency,evidence/07_orchestration/runs/20261216T114501987668+0000_14cdc0b5-4896-4a3a-91da-78403de82794.json,20261216t114501987668+0000 14cdc0b5 4896 4a3a 91da 78403de82794,PASS,
+E0022,07,Pipeline orchestration and idempotency,evidence/07_orchestration/runs/20261216T114547325636+0000_c7d3a34c-f298-48a6-b221-95b796acb838.json,20261216t114547325636+0000 c7d3a34c f298 48a6 b221 95b796acb838,PASS,
+E0023,07,Pipeline orchestration and idempotency,evidence/07_orchestration/runs/20261216T115219725884+0000_d645de11-6e77-496f-9bdd-83644a00a0c0.json,20261216t115219725884+0000 d645de11 6e77 496f 9bdd 83644a00a0c0,PASS,
+E0024,07,Pipeline orchestration and idempotency,evidence/07_orchestration/runs/20261216T115327864388+0000_843a819e-96a1-45ed-bab3-d4d4b835f389.json,20261216t115327864388+0000 843a819e 96a1 45ed bab3 d4d4b835f389,PASS,
+E0025,07,Pipeline orchestration and idempotency,evidence/07_orchestration/runs/20261216T115347505690+0000_7c3dd06f-08a5-4a49-a061-224e887426e3.json,20261216t115347505690+0000 7c3dd06f 08a5 4a49 a061 224e887426e3,PASS,
+E0026,07,Pipeline orchestration and idempotency,evidence/07_orchestration/runs/20261220T060218871043+0000_15eeebdd-813d-4c50-8254-150c330b0f5b.json,20261220t060218871043+0000 15eeebdd 813d 4c50 8254 150c330b0f5b,PASS,
+E0027,08,Fabric semantic model and measures,evidence/08_semantic_model/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0028,09,Power BI report and visuals,evidence/09_powerbi_dashboard/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0029,10,Governance and row-level security,evidence/10_security_governance/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0030,11,Natural-language analytical Q&A,evidence/11_nlqa/comparison.csv,Comparison,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0031,11,Natural-language analytical Q&A,evidence/11_nlqa/comparison.json,Comparison,NOT_VERIFIED,Artifact exists; contents do not establish a pass status.
+E0032,11,Natural-language analytical Q&A,evidence/11_nlqa/evaluation_baseline.csv,Evaluation baseline,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0033,11,Natural-language analytical Q&A,evidence/11_nlqa/evaluation_baseline.json,Evaluation baseline,BLOCKED,Provider evaluation completed with API errors.
+E0034,11,Natural-language analytical Q&A,evidence/11_nlqa/evaluation_enhanced.csv,Evaluation enhanced,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0035,11,Natural-language analytical Q&A,evidence/11_nlqa/evaluation_enhanced.json,Evaluation enhanced,BLOCKED,Provider evaluation completed with API errors.
+E0036,11,Natural-language analytical Q&A,evidence/11_nlqa/runs/gemini-2.5-flash-lite-edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858/5252812125de46688b2ab6196bd961f4/comparison.csv,Comparison,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0037,11,Natural-language analytical Q&A,evidence/11_nlqa/runs/gemini-2.5-flash-lite-edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858/5252812125de46688b2ab6196bd961f4/comparison.json,Comparison,NOT_VERIFIED,Artifact exists; contents do not establish a pass status.
+E0038,11,Natural-language analytical Q&A,evidence/11_nlqa/runs/gemini-2.5-flash-lite-edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858/5252812125de46688b2ab6196bd961f4/evaluation_baseline.csv,Evaluation baseline,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0039,11,Natural-language analytical Q&A,evidence/11_nlqa/runs/gemini-2.5-flash-lite-edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858/5252812125de46688b2ab6196bd961f4/evaluation_baseline.json,Evaluation baseline,BLOCKED,Provider evaluation completed with API errors.
+E0040,11,Natural-language analytical Q&A,evidence/11_nlqa/runs/gemini-2.5-flash-lite-edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858/5252812125de46688b2ab6196bd961f4/evaluation_enhanced.csv,Evaluation enhanced,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0041,11,Natural-language analytical Q&A,evidence/11_nlqa/runs/gemini-2.5-flash-lite-edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858/5252812125de46688b2ab6196bd961f4/evaluation_enhanced.json,Evaluation enhanced,BLOCKED,Provider evaluation completed with API errors.
+E0042,12,RAG knowledge ingestion and retrieval,evidence/11_rag_pipeline/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0043,13,AI evaluation and security guardrails,evidence/12_ai_evaluation/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0044,12,RAG knowledge ingestion and retrieval,evidence/12_rag_pipeline/knowledge_base_ingestion.json,Knowledge base ingestion,NOT_VERIFIED,Artifact exists; contents do not establish a pass status.
+E0045,12,RAG knowledge ingestion and retrieval,evidence/12_rag_pipeline/retrieval_evaluation.csv,Retrieval evaluation,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0046,12,RAG knowledge ingestion and retrieval,evidence/12_rag_pipeline/retrieval_evaluation.json,Retrieval evaluation,PASS,
+E0047,13,AI evaluation and security guardrails,evidence/13_ai_evaluation/ai_evaluation_mocked.csv,Ai evaluation mocked,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0048,13,AI evaluation and security guardrails,evidence/13_ai_evaluation/ai_evaluation_mocked.json,Ai evaluation mocked,PASS,
+E0049,13,AI evaluation and security guardrails,evidence/13_ai_evaluation/ai_evaluation_offline.csv,Ai evaluation offline,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0050,13,AI evaluation and security guardrails,evidence/13_ai_evaluation/ai_evaluation_offline.json,Ai evaluation offline,PASS,
+E0051,14,Request tracing and monitoring,evidence/13_monitoring/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0052,15,Local Docker deployment and smoke tests,evidence/14_docker_deployment/container_validation_reused.json,Container validation reused,PASS,
+E0053,14,Request tracing and monitoring,evidence/14_observability/demo_traffic_20261218T122920Z_a0be4a94.json,Demo traffic 20261218t122920z a0be4a94,PASS,
+E0054,14,Request tracing and monitoring,evidence/14_observability/demo_traffic_20261218T123057Z_3656056f.json,Demo traffic 20261218t123057z 3656056f,PASS,
+E0055,14,Request tracing and monitoring,evidence/14_observability/demo_traffic_20261218T123323Z_b30cd108.json,Demo traffic 20261218t123323z b30cd108,PASS,
+E0056,14,Request tracing and monitoring,evidence/14_observability/demo_traffic_20261218T132115Z_8530745e.json,Demo traffic 20261218t132115z 8530745e,PASS,
+E0057,16,GitHub Actions CI/CD,evidence/15_ci_cd/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0058,17,Performance benchmark evidence,evidence/16_performance/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0059,18,Error-resolution records,evidence/17_error_resolution/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0060,19,Final validation evidence,evidence/18_final_validation/,Evidence directory is empty.,NOT_VERIFIED,No durable artifact or screenshot is present.
+E0061,19,Final validation evidence,evidence/19_final_validation/final_validation.json,Final validation,NOT_VERIFIED,Artifact exists; contents do not establish a pass status.
+E0062,19,Final validation evidence,evidence/19_final_validation/final_validation.md,Final validation,NOT_VERIFIED,Artifact exists; no machine-readable pass status was identified.
+E0063,19,Final validation evidence,evidence/19_final_validation/pytest-junit.xml,Pytest junit,PASS,
+E0064,19,Final validation evidence,evidence/19_final_validation/ruff-output.txt,Ruff output,PASS,
+E0065,01,Python setup and lock,.python-version,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0066,02,Synthetic generator,scripts/generate_data.py,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0067,02,Synthetic data dictionary,docs/DATA_DICTIONARY.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0068,03,Ingestion implementation,ingestion/pipeline.py,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0069,04,dbt models and tests,dbt_retail/models,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0070,05,Local orchestration,orchestration/pipeline.py,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0071,06,Fabric notebook sources,fabric/notebooks,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0072,07,Operational runbook,docs/RUNBOOK.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0073,11,NLQA implementation,ai_assistant/nlqa,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0074,12,RAG implementation,ai_assistant/rag,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0075,13,AI evaluation and guardrails,ai_assistant/ai_evaluation,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0076,14,Monitoring implementation,monitoring,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0077,15,Docker deployment,Dockerfile,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0078,16,CI workflow,.github/workflows/ci.yml,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0079,18,Historical error-resolution log,docs/ERROR_RESOLUTION_LOG.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0080,19,Project architecture,docs/ARCHITECTURE.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0081,19,AI usage disclosure,docs/AI_USAGE_LOG.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0082,19,Test results,docs/testing_and_results.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0083,19,Model card,docs/model_card.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0084,19,Prompt card,docs/prompt_card.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0085,19,AI risk assessment,docs/ai_risk_assessment.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0086,19,Deployment documentation,docs/deployment.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0087,19,Data lineage documentation,docs/data_lineage.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0088,19,Security and governance documentation,docs/security_and_governance.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0089,19,Known limitations,docs/limitations.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0090,19,Troubleshooting guide,docs/troubleshooting.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0091,19,Final validation report,evidence/19_final_validation/final_validation.json,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0092,20,Submission preparation draft,docs/CAPSTONE_SUBMISSION_DRAFT.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0093,20,Technical preparation draft,docs/TECHNICAL_PREPARATION_DRAFT.md,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.
+E0094,21,Repository ignore rules,.gitignore,Implementation or documentation reference; not runtime evidence.,NOT_VERIFIED,Source file presence alone does not prove execution or reviewer acceptance.

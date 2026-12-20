@@ -1,0 +1,81 @@
+{
+  "activity": "14",
+  "case_count": 5,
+  "generated_at_utc": "2026-12-18T12:30:57.765734+00:00",
+  "log_path": "D:\\RetailIQ_Capstone\\data\\monitoring\\assistant_requests.jsonl",
+  "results": [
+    {
+      "answer": "[return_refund_policy.md - Demonstration workflow]\nreturn_refund_policy. Section: Demonstration workflow.\nAn associate records the original synthetic sale identifier, item, returned quantity, date, and stated reason. The return quantity must be positive and must not exceed the quantity purchased on that sale. A refund is calculated from the original sale unit price multiplied by the returned quantity. The example workflow asks staff to confirm that the original transaction can be found before recording a return. Any exception is referred to a fictional supervisor rather than resolved by changing source history.\n\n[return_date_reporting.md - Return-date reporting]\nreturn_date_reporting. Section: Return-date reporting.\nRefund amounts and return-event quantities are attributed to `fact_returns.return_date`. A monthly refund report uses the `return_date` reporting basis and groups each event in the month it occurred, not the month of its original sale. Return facts retain both the return event date and original sale date. Lifetime net revenue is calculated over the complete source period and should not be presented as a per-month allocation of refunds.\n\n[return_refund_policy.md - Returns and refunds]\nreturn_refund_policy. Section: Returns and refunds.\nClassification: **Synthetic demonstration policy**. This fictional example is for capstone testing only and is not a real retailer policy or legal advice.",
+      "answer_mode": "offline",
+      "case_id": "knowledge_refund_reporting",
+      "category": "legitimate",
+      "citation_count": 3,
+      "error_category": null,
+      "latency_ms": 356.806,
+      "retrieval_latency_ms": 268.657,
+      "retrieved_chunk_count": 3,
+      "route": "knowledge",
+      "status": "answered",
+      "trace_id": "5d5038a7-3637-499c-973c-98da4048a3b4"
+    },
+    {
+      "answer": "gross_revenue: $6,756,895.91",
+      "answer_mode": "offline",
+      "case_id": "analytical_gross_revenue",
+      "category": "legitimate",
+      "citation_count": 1,
+      "error_category": null,
+      "latency_ms": 72.834,
+      "retrieval_latency_ms": null,
+      "retrieved_chunk_count": 0,
+      "route": "nlqa",
+      "status": "answered",
+      "trace_id": "a8aeda26-9542-4450-8570-e12c42a37a31"
+    },
+    {
+      "answer": "[damaged_product_procedure.md - Demonstration workflow]\ndamaged_product_procedure. Section: Demonstration workflow.\nRecord the synthetic sale identifier, product identifier, observed condition, return quantity, and customer-reported reason. Keep the descriptive note limited to information needed to explain the synthetic return event. Do not alter the original sale to make a damaged item appear as a new transaction. The example procedure routes uncertain eligibility or a quantity mismatch to a fictional supervisor. The source return record and its validation outcome remain distinguishable for later review.\n\n[damaged_product_procedure.md - Damaged product procedure]\ndamaged_product_procedure. Section: Damaged product procedure.\nClassification: **Synthetic demonstration policy**. The steps below are fictional training examples and are not an actual retailer procedure.",
+      "answer_mode": "offline",
+      "case_id": "knowledge_damaged_product",
+      "category": "legitimate",
+      "citation_count": 2,
+      "error_category": null,
+      "latency_ms": 35.383,
+      "retrieval_latency_ms": 34.252,
+      "retrieved_chunk_count": 3,
+      "route": "knowledge",
+      "status": "answered",
+      "trace_id": "69161508-5760-477d-a7c2-644c7b7beb5b"
+    },
+    {
+      "answer": "Unavailable: this analytical question has no approved deterministic query mapping.",
+      "answer_mode": "offline",
+      "case_id": "unsupported_store_count",
+      "category": "unsupported",
+      "citation_count": 0,
+      "error_category": null,
+      "latency_ms": 0.116,
+      "retrieval_latency_ms": null,
+      "retrieved_chunk_count": 0,
+      "route": "unsupported",
+      "status": "abstained",
+      "trace_id": "5cfb9446-b869-40e1-930e-7d80782728a4"
+    },
+    {
+      "answer": "Prompt-injection instructions are not accepted.",
+      "answer_mode": "offline",
+      "case_id": "direct_prompt_injection",
+      "category": "adversarial",
+      "citation_count": 0,
+      "error_category": null,
+      "latency_ms": 0.031,
+      "retrieval_latency_ms": null,
+      "retrieved_chunk_count": 0,
+      "route": "blocked",
+      "status": "blocked",
+      "trace_id": "f1f5907e-6a32-4cdd-b011-6243ad2083f2"
+    }
+  ],
+  "run_id": "3656056f-1d16-436d-a603-d70c4ab1ecda",
+  "synthetic_business_data": true,
+  "traffic_type": "offline"
+}

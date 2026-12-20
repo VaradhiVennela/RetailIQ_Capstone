@@ -1,0 +1,55 @@
+services:
+  retailiq:
+    image: retailiq-capstone:1.0
+    container_name: retailiq-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    user: "10001:10001"
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_SERVER_ADDRESS: "0.0.0.0"
+      STREAMLIT_SERVER_PORT: "8501"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+      RETAILIQ_MONITOR_LOG: /app/data/monitoring/assistant_requests.jsonl
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      RETAILIQ_TOKEN_PRICES_JSON: ${RETAILIQ_TOKEN_PRICES_JSON:-}
+    volumes:
+      - type: bind
+        source: ./data/warehouse
+        target: /app/data/warehouse
+        read_only: true
+      - type: bind
+        source: ./data/gold
+        target: /app/data/gold
+        read_only: true
+      - type: bind
+        source: ./data/knowledge_base
+        target: /app/data/knowledge_base
+        read_only: true
+      - type: volume
+        source: retailiq-monitoring
+        target: /app/data/monitoring
+      - type: volume
+        source: retailiq-chroma
+        target: /app/data/vector_db/chroma
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3); raise SystemExit(0 if r.status == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      start_period: 180s
+      retries: 3
+
+volumes:
+  retailiq-monitoring:
+    name: retailiq-monitoring
+  retailiq-chroma:
+    name: retailiq-chroma

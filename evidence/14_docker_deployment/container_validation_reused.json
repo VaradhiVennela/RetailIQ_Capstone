@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "image": "retailiq-capstone:1.0",
+  "container_name": "retailiq-app",
+  "image_build": "passed",
+  "health_endpoint": {
+    "url": "http://localhost:8501/_stcore/health",
+    "response": "ok",
+    "container_status": "healthy"
+  },
+  "smoke_checks": {
+    "application_import": "passed",
+    "analytical_data": "passed",
+    "offline_rag_with_citations": "passed",
+    "unauthorized_mutation_rejection": "passed",
+    "monitoring_log_generation": "passed"
+  },
+  "source_record_counts": {
+    "sales": 5000,
+    "customers": 250,
+    "products": 100,
+    "returns": 500
+  },
+  "source_record_total": 5850,
+  "gold_dataset_count": 9,
+  "gold_record_total": 6345,
+  "knowledge_documents": 20,
+  "vector_chunks": 38,
+  "offline_rag_citations": 3,
+  "financial_totals": {
+    "gross_revenue": "6756895.91",
+    "refunds": "424108.86",
+    "net_revenue": "6332787.05"
+  },
+  "post_restart_persistence": {
+    "passed": true,
+    "persisted_vector_count": 38,
+    "persisted_log_events": 1,
+    "smoke_log_event_count_after_restart": 2
+  },
+  "verification_source": "Reused actual Docker build, health, smoke-test, and restart-persistence outputs observed during the preceding Activity 15 execution in this same conversation. Docker was not rebuilt or restarted for Activity 16-21. Original stdout was not separately saved at that time."
+}

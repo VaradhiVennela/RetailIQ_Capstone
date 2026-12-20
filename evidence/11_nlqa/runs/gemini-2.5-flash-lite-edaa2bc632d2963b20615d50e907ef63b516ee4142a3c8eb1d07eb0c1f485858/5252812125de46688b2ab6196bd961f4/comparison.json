@@ -1,0 +1,96 @@
+{
+  "accuracy_difference_is_provisional": false,
+  "accuracy_improvement_percentage_points": 0.0,
+  "after_accuracy_pct": 0.0,
+  "baseline": {
+    "answered_count": 0,
+    "answered_question_accuracy_pct": null,
+    "api_failure_count": 15,
+    "correct_query_selection_count": 0,
+    "end_to_end_accuracy_pct": 0.0,
+    "evaluated_count": 15,
+    "evaluation_coverage_pct": 100.0,
+    "evaluation_status": "completed_with_errors",
+    "failed_count": 15,
+    "mean_latency_ms": 148.068,
+    "median_latency_ms": 118.513,
+    "not_evaluated_count": 0,
+    "numerical_answer_accuracy_pct": 0.0,
+    "numerically_correct_count": 0,
+    "query_selection_accuracy_pct": 0.0,
+    "question_count": 15,
+    "sql_execution_success_count": 0,
+    "sql_execution_success_pct": 0.0,
+    "token_usage": {
+      "observed_response_count": {
+        "candidate_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "totals": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      }
+    },
+    "unanswered_count": 15,
+    "unsupported_count": 0
+  },
+  "baseline_answered_question_accuracy_pct": null,
+  "baseline_evaluation_coverage_pct": 100.0,
+  "before_accuracy_pct": 0.0,
+  "checkpoint_directory": "runs/gemini-2.5-flash-lite-edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858/5252812125de46688b2ab6196bd961f4",
+  "comparison_status": "completed_with_errors",
+  "configuration_fingerprint": "edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858",
+  "enhanced": {
+    "answered_count": 0,
+    "answered_question_accuracy_pct": null,
+    "api_failure_count": 15,
+    "correct_query_selection_count": 0,
+    "end_to_end_accuracy_pct": 0.0,
+    "evaluated_count": 15,
+    "evaluation_coverage_pct": 100.0,
+    "evaluation_status": "completed_with_errors",
+    "failed_count": 15,
+    "mean_latency_ms": 150.557,
+    "median_latency_ms": 140.397,
+    "not_evaluated_count": 0,
+    "numerical_answer_accuracy_pct": 0.0,
+    "numerically_correct_count": 0,
+    "query_selection_accuracy_pct": 0.0,
+    "question_count": 15,
+    "sql_execution_success_count": 0,
+    "sql_execution_success_pct": 0.0,
+    "token_usage": {
+      "observed_response_count": {
+        "candidate_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "totals": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      }
+    },
+    "unanswered_count": 15,
+    "unsupported_count": 0
+  },
+  "enhanced_answered_question_accuracy_pct": null,
+  "enhanced_evaluation_coverage_pct": 100.0,
+  "error": "All cases were attempted, but one or more failed.",
+  "evaluation_dataset": "evaluation/nlqa_questions.json",
+  "generation_configuration": {
+    "http_timeout_ms": 30000,
+    "max_total_attempts": 2,
+    "response_json_schema": "QuerySelection.model_json_schema(), without unsupported additionalProperties",
+    "response_mime_type": "application/json",
+    "retry_policy": "transient failures only",
+    "temperature": 0
+  },
+  "metadata_only_experiment_change": true,
+  "model": "gemini-2.5-flash-lite",
+  "query_catalog_version": "fixed-v1",
+  "quota": null,
+  "run_id": "5252812125de46688b2ab6196bd961f4"
+}

@@ -31,14 +31,14 @@
     "matches": true,
     "status": "verified"
   },
-  "execution_time_seconds": 0.211642,
+  "execution_time_seconds": 0.2025,
   "financial_totals": {
     "gross_revenue": "6756895.91",
     "net_revenue": "6332787.05",
     "refunds": "424108.86"
   },
   "pipeline_status": "completed",
-  "quarantine_file": "data\\quarantine\\rejections_20261216T115348211235+0000_00a12514-6f1b-497e-ad17-ab51bde2eefd.jsonl",
+  "quarantine_file": "data\\quarantine\\rejections_20261220T060220470172+0000_8b903a22-1a08-4ba7-8c2b-236a7ce93395.jsonl",
   "record_count_reconciliation": {
     "customers": {
       "accepted_count": 250,
@@ -71,13 +71,13 @@
     "returns": 0,
     "sales": 0
   },
-  "run_id": "00a12514-6f1b-497e-ad17-ab51bde2eefd",
+  "run_id": "8b903a22-1a08-4ba7-8c2b-236a7ce93395",
   "source_counts": {
     "customers": 250,
     "products": 100,
     "returns": 500,
     "sales": 5000
   },
-  "started_at_utc": "2026-12-16T11:53:48.211235+00:00",
+  "started_at_utc": "2026-12-20T06:02:20.470172+00:00",
   "validation_failures": {}
 }

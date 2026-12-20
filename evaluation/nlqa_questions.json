@@ -1,0 +1,92 @@
+[
+  {
+    "question_id": "revenue-gross-lifetime",
+    "question": "What was total gross revenue across the full dataset?",
+    "expected_query_id": "gross_revenue_total",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "revenue-refunds-lifetime",
+    "question": "How much was refunded in total, using return dates?",
+    "expected_query_id": "refunds_total",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "revenue-net-lifetime",
+    "question": "What was lifetime net revenue after refunds?",
+    "expected_query_id": "net_revenue_lifetime",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "sales-transaction-count",
+    "question": "How many sales transactions were recorded?",
+    "expected_query_id": "sales_transaction_count",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "customer-count",
+    "question": "How many distinct customers made a purchase?",
+    "expected_query_id": "unique_purchasing_customers",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "customer-top-revenue",
+    "question": "Which customer generated the highest gross sales revenue?",
+    "expected_query_id": "top_customer_by_gross_revenue",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "product-top-revenue",
+    "question": "Which product had the highest gross revenue?",
+    "expected_query_id": "top_product_by_gross_revenue",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "product-top-profit",
+    "question": "Which product generated the highest gross profit before returns?",
+    "expected_query_id": "top_product_by_gross_profit",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "region-top-revenue",
+    "question": "Which region had the highest transaction-date gross revenue?",
+    "expected_query_id": "top_region_by_gross_revenue",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "region-north-revenue",
+    "question": "What was gross sales revenue in the North region?",
+    "expected_query_id": "gross_revenue_by_region",
+    "expected_parameters": {"region": "North"}
+  },
+  {
+    "question_id": "quantity-sold",
+    "question": "How many product units were sold?",
+    "expected_query_id": "total_units_sold",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "quantity-returned",
+    "question": "How many product units were returned?",
+    "expected_query_id": "total_units_returned",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "return-rate-quantity",
+    "question": "What was the overall return rate by quantity?",
+    "expected_query_id": "overall_return_rate_by_quantity",
+    "expected_parameters": {}
+  },
+  {
+    "question_id": "monthly-sales-november",
+    "question": "What was gross sales revenue for November 2025 by transaction date?",
+    "expected_query_id": "monthly_gross_revenue",
+    "expected_parameters": {"month": "2025-11"}
+  },
+  {
+    "question_id": "monthly-refunds-december",
+    "question": "How much was refunded in December 2025 by return event date?",
+    "expected_query_id": "monthly_refunds",
+    "expected_parameters": {"month": "2025-12"}
+  }
+]

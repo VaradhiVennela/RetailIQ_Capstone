@@ -8,9 +8,16 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "chromadb>=1.5.9",
     "dbt-duckdb>=1.12.0",
+    "google-genai>=3.11.1",
     "pandas>=3.1.2",
+    "plotly>=7.2.0",
     "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.68.0",
+    "tokenizers>=0.21,<1",
 ]
 
 [project.scripts]

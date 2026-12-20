@@ -1,0 +1,1576 @@
+{
+  "configuration": {
+    "evaluation_dataset": [
+      {
+        "expected_parameters": {},
+        "expected_query_id": "gross_revenue_total",
+        "question": "What was total gross revenue across the full dataset?",
+        "question_id": "revenue-gross-lifetime"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "refunds_total",
+        "question": "How much was refunded in total, using return dates?",
+        "question_id": "revenue-refunds-lifetime"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "net_revenue_lifetime",
+        "question": "What was lifetime net revenue after refunds?",
+        "question_id": "revenue-net-lifetime"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "sales_transaction_count",
+        "question": "How many sales transactions were recorded?",
+        "question_id": "sales-transaction-count"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "unique_purchasing_customers",
+        "question": "How many distinct customers made a purchase?",
+        "question_id": "customer-count"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "top_customer_by_gross_revenue",
+        "question": "Which customer generated the highest gross sales revenue?",
+        "question_id": "customer-top-revenue"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "top_product_by_gross_revenue",
+        "question": "Which product had the highest gross revenue?",
+        "question_id": "product-top-revenue"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "top_product_by_gross_profit",
+        "question": "Which product generated the highest gross profit before returns?",
+        "question_id": "product-top-profit"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "top_region_by_gross_revenue",
+        "question": "Which region had the highest transaction-date gross revenue?",
+        "question_id": "region-top-revenue"
+      },
+      {
+        "expected_parameters": {
+          "region": "North"
+        },
+        "expected_query_id": "gross_revenue_by_region",
+        "question": "What was gross sales revenue in the North region?",
+        "question_id": "region-north-revenue"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "total_units_sold",
+        "question": "How many product units were sold?",
+        "question_id": "quantity-sold"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "total_units_returned",
+        "question": "How many product units were returned?",
+        "question_id": "quantity-returned"
+      },
+      {
+        "expected_parameters": {},
+        "expected_query_id": "overall_return_rate_by_quantity",
+        "question": "What was the overall return rate by quantity?",
+        "question_id": "return-rate-quantity"
+      },
+      {
+        "expected_parameters": {
+          "month": "2025-11"
+        },
+        "expected_query_id": "monthly_gross_revenue",
+        "question": "What was gross sales revenue for November 2025 by transaction date?",
+        "question_id": "monthly-sales-november"
+      },
+      {
+        "expected_parameters": {
+          "month": "2025-12"
+        },
+        "expected_query_id": "monthly_refunds",
+        "question": "How much was refunded in December 2025 by return event date?",
+        "question_id": "monthly-refunds-december"
+      }
+    ],
+    "evaluation_logic_version": "quota-aware-v1",
+    "expected_answers": {
+      "customer-count": [
+        {
+          "customer_count": 250
+        }
+      ],
+      "customer-top-revenue": [
+        {
+          "customer_id": "C0147",
+          "customer_segment": "Standard",
+          "gross_revenue": "47682.59"
+        }
+      ],
+      "monthly-refunds-december": [
+        {
+          "reporting_basis": "return_date",
+          "total_refunds": "123425.89"
+        }
+      ],
+      "monthly-sales-november": [
+        {
+          "gross_revenue": "721749.78",
+          "reporting_basis": "transaction_date"
+        }
+      ],
+      "product-top-profit": [
+        {
+          "gross_profit_before_returns": "135902.40",
+          "product_id": "P0088",
+          "product_name": "Synthetic Home Item 088"
+        }
+      ],
+      "product-top-revenue": [
+        {
+          "gross_revenue_transaction_date": "164749.20",
+          "product_id": "P0067",
+          "product_name": "Synthetic Toys Item 067"
+        }
+      ],
+      "quantity-returned": [
+        {
+          "total_returned_quantity": 1706
+        }
+      ],
+      "quantity-sold": [
+        {
+          "total_sales_quantity": 27469
+        }
+      ],
+      "region-north-revenue": [
+        {
+          "gross_revenue": "1307288.56",
+          "region": "North"
+        }
+      ],
+      "region-top-revenue": [
+        {
+          "gross_revenue_transaction_date": "1491506.54",
+          "region": "South"
+        }
+      ],
+      "return-rate-quantity": [
+        {
+          "return_rate_by_quantity": 0.0621063745
+        }
+      ],
+      "revenue-gross-lifetime": [
+        {
+          "gross_revenue": "6756895.91"
+        }
+      ],
+      "revenue-net-lifetime": [
+        {
+          "net_revenue": "6332787.05"
+        }
+      ],
+      "revenue-refunds-lifetime": [
+        {
+          "total_refunds": "424108.86"
+        }
+      ],
+      "sales-transaction-count": [
+        {
+          "sale_count": 5000
+        }
+      ]
+    },
+    "generation_configuration": {
+      "http_timeout_ms": 30000,
+      "max_total_attempts": 2,
+      "response_json_schema": "QuerySelection.model_json_schema(), without unsupported additionalProperties",
+      "response_mime_type": "application/json",
+      "retry_policy": "transient failures only",
+      "temperature": 0
+    },
+    "metadata": {
+      "date_reporting_rules": [
+        "Sales are reported by fact_sales.sale_date.",
+        "Refunds are reported by fact_returns.return_date, not original_sale_date.",
+        "Monthly marts have separate transaction_date and return_date rows.",
+        "A month-specific question must select the requested reporting basis; never shift return events into a sale month."
+      ],
+      "metric_definitions": {
+        "gross_profit_before_returns": "Gross revenue less quantity multiplied by documented synthetic product unit_cost; refunds are not deducted.",
+        "gross_revenue": "Sum of fact_sales.gross_revenue on transaction date.",
+        "net_revenue": "Lifetime gross revenue less lifetime refunds; do not imply period allocation.",
+        "return_rate_by_quantity": "Total returned units divided by units sold; monthly transaction-date rows use sale-cohort returns.",
+        "total_refunds": "Sum of fact_returns.refund_amount on return event date."
+      },
+      "relationship_definitions": [
+        "fact_sales.customer_key references dim_customer.customer_key.",
+        "fact_sales.product_key references dim_product.product_key.",
+        "fact_sales.date_key references dim_date.date_key.",
+        "fact_returns.sale_id references fact_sales.sale_id.",
+        "fact_returns.customer_key and product_key are inherited from the original sale.",
+        "fact_returns.return_date_key and original_sale_date_key reference dim_date.date_key."
+      ],
+      "tables": {
+        "dim_customer": {
+          "columns": [
+            {
+              "description": "Stable customer dimension key.",
+              "name": "customer_key",
+              "synonyms": [
+                "customer key",
+                "customer identifier"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic customer ID.",
+              "name": "customer_id",
+              "synonyms": [
+                "customer",
+                "shopper ID"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic Budget, Standard, or Premium segment.",
+              "name": "customer_segment",
+              "synonyms": [
+                "segment",
+                "customer tier"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic customer city.",
+              "name": "city",
+              "synonyms": [
+                "town",
+                "customer city"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic sales region.",
+              "name": "region",
+              "synonyms": [
+                "area",
+                "territory"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Customer join date.",
+              "name": "join_date",
+              "synonyms": [
+                "signup date",
+                "member since"
+              ],
+              "type": "DATE"
+            }
+          ],
+          "description": "Current-state synthetic retail customer attributes.",
+          "grain": "One row per customer_key.",
+          "relationships": [
+            "fact_sales.customer_key",
+            "fact_returns.customer_key"
+          ]
+        },
+        "dim_date": {
+          "columns": [
+            {
+              "description": "Calendar key encoded YYYYMMDD.",
+              "name": "date_key",
+              "synonyms": [
+                "date key"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Calendar date.",
+              "name": "date_day",
+              "synonyms": [
+                "date",
+                "day"
+              ],
+              "type": "DATE"
+            },
+            {
+              "description": "Day number within month.",
+              "name": "day_of_month",
+              "synonyms": [
+                "day"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Day number within week.",
+              "name": "day_of_week",
+              "synonyms": [
+                "weekday number"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Calendar weekday name.",
+              "name": "day_name",
+              "synonyms": [
+                "weekday"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Month number.",
+              "name": "month_number",
+              "synonyms": [
+                "month"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Calendar month name.",
+              "name": "month_name",
+              "synonyms": [
+                "month"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Calendar quarter number.",
+              "name": "quarter_number",
+              "synonyms": [
+                "quarter"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Calendar year.",
+              "name": "year_number",
+              "synonyms": [
+                "year"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Ordinal calendar day.",
+              "name": "day_of_year",
+              "synonyms": [
+                "ordinal day"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Whether the date is Saturday or Sunday.",
+              "name": "is_weekend",
+              "synonyms": [
+                "weekend"
+              ],
+              "type": "BOOLEAN"
+            }
+          ],
+          "description": "Continuous calendar dimension covering transaction and return dates.",
+          "grain": "One row per date_key.",
+          "relationships": [
+            "fact_sales.date_key",
+            "fact_returns.return_date_key",
+            "fact_returns.original_sale_date_key"
+          ]
+        },
+        "dim_product": {
+          "columns": [
+            {
+              "description": "Stable product dimension key.",
+              "name": "product_key",
+              "synonyms": [
+                "product key"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic product ID.",
+              "name": "product_id",
+              "synonyms": [
+                "SKU",
+                "item ID",
+                "product"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Generated synthetic product label.",
+              "name": "product_name",
+              "synonyms": [
+                "item name",
+                "product name"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic product category.",
+              "name": "category",
+              "synonyms": [
+                "department",
+                "product group"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Selling price per unit.",
+              "name": "unit_price",
+              "synonyms": [
+                "price",
+                "selling price"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Synthetic cost per unit, below selling price.",
+              "name": "unit_cost",
+              "synonyms": [
+                "cost",
+                "unit cost"
+              ],
+              "type": "DECIMAL(18,2)"
+            }
+          ],
+          "description": "Current-state synthetic product attributes and documented synthetic price/cost.",
+          "grain": "One row per product_key.",
+          "relationships": [
+            "fact_sales.product_key",
+            "fact_returns.product_key"
+          ]
+        },
+        "fact_returns": {
+          "columns": [
+            {
+              "description": "Unique synthetic return ID.",
+              "name": "return_id",
+              "synonyms": [
+                "return",
+                "return transaction"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Original sale ID.",
+              "name": "sale_id",
+              "synonyms": [
+                "transaction ID",
+                "receipt"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Calendar key for return event date.",
+              "name": "return_date_key",
+              "synonyms": [
+                "return date key"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Date refund/return event occurred.",
+              "name": "return_date",
+              "synonyms": [
+                "refund date",
+                "return date"
+              ],
+              "type": "DATE"
+            },
+            {
+              "description": "Calendar key for original sale date.",
+              "name": "original_sale_date_key",
+              "synonyms": [
+                "sale date key"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Date of the sale associated with return.",
+              "name": "original_sale_date",
+              "synonyms": [
+                "transaction date"
+              ],
+              "type": "DATE"
+            },
+            {
+              "description": "Customer key inherited from original sale.",
+              "name": "customer_key",
+              "synonyms": [
+                "customer"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Product key inherited from original sale.",
+              "name": "product_key",
+              "synonyms": [
+                "item"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Number of units returned.",
+              "name": "return_quantity",
+              "synonyms": [
+                "units returned",
+                "returned quantity"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Refund in exact currency units.",
+              "name": "refund_amount",
+              "synonyms": [
+                "refund",
+                "refunds",
+                "returned revenue"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Synthetic return reason.",
+              "name": "return_reason",
+              "synonyms": [
+                "reason"
+              ],
+              "type": "VARCHAR"
+            }
+          ],
+          "description": "Return transactions with event-date and originating-sale-date semantics.",
+          "grain": "One row per return_id.",
+          "relationships": [
+            "fact_sales.sale_id",
+            "dim_customer.customer_key",
+            "dim_product.product_key",
+            "dim_date.return_date_key",
+            "dim_date.original_sale_date_key"
+          ]
+        },
+        "fact_sales": {
+          "columns": [
+            {
+              "description": "Unique synthetic sale transaction ID.",
+              "name": "sale_id",
+              "synonyms": [
+                "transaction",
+                "order",
+                "sale"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Calendar key for sale_date.",
+              "name": "date_key",
+              "synonyms": [
+                "transaction date key"
+              ],
+              "type": "INTEGER"
+            },
+            {
+              "description": "Date the sale transaction occurred.",
+              "name": "sale_date",
+              "synonyms": [
+                "transaction date",
+                "sales date"
+              ],
+              "type": "DATE"
+            },
+            {
+              "description": "Customer dimension key.",
+              "name": "customer_key",
+              "synonyms": [
+                "customer"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Product dimension key.",
+              "name": "product_key",
+              "synonyms": [
+                "product",
+                "item"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Units purchased.",
+              "name": "quantity",
+              "synonyms": [
+                "units sold",
+                "sales quantity"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Original unit selling price.",
+              "name": "unit_price",
+              "synonyms": [
+                "price"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Quantity multiplied by original unit price, before refunds.",
+              "name": "gross_revenue",
+              "synonyms": [
+                "gross sales",
+                "sales revenue",
+                "revenue"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Quantity multiplied by synthetic product unit cost.",
+              "name": "sales_cost",
+              "synonyms": [
+                "cost of goods"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Gross revenue less synthetic sales cost, before refunds.",
+              "name": "gross_profit_before_returns",
+              "synonyms": [
+                "gross profit",
+                "profitability",
+                "margin dollars"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Synthetic payment category.",
+              "name": "payment_method",
+              "synonyms": [
+                "payment"
+              ],
+              "type": "VARCHAR"
+            }
+          ],
+          "description": "Sale transactions at original sale grain.",
+          "grain": "One row per sale_id.",
+          "relationships": [
+            "dim_customer.customer_key",
+            "dim_product.product_key",
+            "dim_date.date_key"
+          ]
+        },
+        "mart_monthly_sales": {
+          "columns": [
+            {
+              "description": "First calendar day of reporting month.",
+              "name": "period_start_date",
+              "synonyms": [
+                "month",
+                "period"
+              ],
+              "type": "DATE"
+            },
+            {
+              "description": "transaction_date for sales and sale cohort; return_date for refund events.",
+              "name": "reporting_basis",
+              "synonyms": [
+                "date basis",
+                "reporting date"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Gross sales in transaction-date rows only.",
+              "name": "gross_revenue",
+              "synonyms": [
+                "monthly sales",
+                "revenue"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Refund events in return-date rows only.",
+              "name": "total_refunds",
+              "synonyms": [
+                "monthly refunds",
+                "refunds"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Units sold in transaction-date rows.",
+              "name": "total_sales_quantity",
+              "synonyms": [
+                "sales volume",
+                "units sold"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Units returned; transaction rows use sale cohort and return rows use event date.",
+              "name": "total_returned_quantity",
+              "synonyms": [
+                "returns volume",
+                "units returned"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Returned units divided by sold units; populated for transaction-date sale cohorts.",
+              "name": "return_rate_by_quantity",
+              "synonyms": [
+                "return rate"
+              ],
+              "type": "DOUBLE"
+            },
+            {
+              "description": "Sales gross profit before refunds, in transaction-date rows.",
+              "name": "gross_profit_before_returns",
+              "synonyms": [
+                "gross profit",
+                "profit"
+              ],
+              "type": "DECIMAL(18,2)"
+            }
+          ],
+          "description": "Monthly measures split into transaction-date and return-date rows.",
+          "grain": "One row per period_start_date and reporting_basis.",
+          "relationships": []
+        },
+        "mart_product_performance": {
+          "columns": [
+            {
+              "description": "Stable product key.",
+              "name": "product_key",
+              "synonyms": [
+                "item key"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic product ID.",
+              "name": "product_id",
+              "synonyms": [
+                "SKU",
+                "item"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic product name.",
+              "name": "product_name",
+              "synonyms": [
+                "item name"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Synthetic product category.",
+              "name": "category",
+              "synonyms": [
+                "department"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Selling price per unit.",
+              "name": "unit_price",
+              "synonyms": [
+                "price"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Synthetic cost per unit.",
+              "name": "unit_cost",
+              "synonyms": [
+                "cost"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Gross sales by sale transaction date.",
+              "name": "gross_revenue_transaction_date",
+              "synonyms": [
+                "sales",
+                "revenue"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Refunds by return event date.",
+              "name": "total_refunds_return_date",
+              "synonyms": [
+                "refunds"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Units sold.",
+              "name": "total_sales_quantity",
+              "synonyms": [
+                "units sold"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Units returned.",
+              "name": "total_returned_quantity",
+              "synonyms": [
+                "units returned"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Returned units divided by sold units.",
+              "name": "return_rate_by_quantity",
+              "synonyms": [
+                "return rate"
+              ],
+              "type": "DOUBLE"
+            },
+            {
+              "description": "Gross revenue less synthetic cost, before refunds.",
+              "name": "gross_profit_before_returns",
+              "synonyms": [
+                "gross profit",
+                "profitability"
+              ],
+              "type": "DECIMAL(18,2)"
+            }
+          ],
+          "description": "Product-level sales and return measures, with sales and return facts aggregated independently.",
+          "grain": "One row per product_key.",
+          "relationships": [
+            "dim_product.product_key"
+          ]
+        },
+        "mart_regional_sales": {
+          "columns": [
+            {
+              "description": "Synthetic customer region.",
+              "name": "region",
+              "synonyms": [
+                "area",
+                "territory"
+              ],
+              "type": "VARCHAR"
+            },
+            {
+              "description": "Gross sales attributed by transaction date.",
+              "name": "gross_revenue_transaction_date",
+              "synonyms": [
+                "regional sales",
+                "regional revenue"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Refunds attributed by return event date.",
+              "name": "total_refunds_return_date",
+              "synonyms": [
+                "regional refunds"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Units sold in the region.",
+              "name": "total_sales_quantity",
+              "synonyms": [
+                "sales volume",
+                "units"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Units returned in the region.",
+              "name": "total_returned_quantity",
+              "synonyms": [
+                "returns volume"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Returned units divided by sold units.",
+              "name": "return_rate_by_quantity",
+              "synonyms": [
+                "return rate"
+              ],
+              "type": "DOUBLE"
+            },
+            {
+              "description": "Sales gross profit before refunds.",
+              "name": "gross_profit_before_returns",
+              "synonyms": [
+                "gross profit",
+                "profit"
+              ],
+              "type": "DECIMAL(18,2)"
+            }
+          ],
+          "description": "Regional sales and refunds aggregated independently by customer region.",
+          "grain": "One row per region.",
+          "relationships": [
+            "dim_customer.region"
+          ]
+        },
+        "mart_revenue_summary": {
+          "columns": [
+            {
+              "description": "Count of sales transactions.",
+              "name": "sale_count",
+              "synonyms": [
+                "transactions",
+                "orders"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Count of return transactions.",
+              "name": "return_count",
+              "synonyms": [
+                "returns"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Sum of sale gross revenue by transaction date.",
+              "name": "gross_revenue_transaction_date",
+              "synonyms": [
+                "gross revenue",
+                "sales",
+                "revenue"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Sum of refunds by return event date.",
+              "name": "total_refunds_return_date",
+              "synonyms": [
+                "refunds",
+                "returns value"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Lifetime gross revenue minus lifetime refunds; not a period allocation.",
+              "name": "net_revenue_lifetime",
+              "synonyms": [
+                "net sales",
+                "net revenue"
+              ],
+              "type": "DECIMAL(18,2)"
+            },
+            {
+              "description": "Total units sold.",
+              "name": "total_sales_quantity",
+              "synonyms": [
+                "units sold"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Total units returned.",
+              "name": "total_returned_quantity",
+              "synonyms": [
+                "units returned"
+              ],
+              "type": "BIGINT"
+            },
+            {
+              "description": "Total returned units divided by total units sold.",
+              "name": "return_rate_by_quantity",
+              "synonyms": [
+                "return rate"
+              ],
+              "type": "DOUBLE"
+            },
+            {
+              "description": "Gross revenue less synthetic product cost, before refunds.",
+              "name": "gross_profit_before_returns",
+              "synonyms": [
+                "gross profit",
+                "profitability"
+              ],
+              "type": "DECIMAL(18,2)"
+            }
+          ],
+          "description": "Lifetime summary with sales and refund facts aggregated separately.",
+          "grain": "One row for the full validated source period.",
+          "relationships": []
+        }
+      },
+      "variant": "enhanced"
+    },
+    "metadata_variant": "enhanced",
+    "model": "gemini-2.5-flash-lite",
+    "query_catalog_version": "fixed-v1",
+    "run_configuration_fingerprint": "edaa2bc632d2963b20615d50e907ef63b516ee4142a3c8eb1d07eb0c1f485858",
+    "scoring_method": "all 15 questions; errors and unanswered count incorrect"
+  },
+  "configuration_fingerprint": "1c5401f637c4a62baf54c0c6ca2a72a4480f474b03ee2e9affa23cbbbf194d4e",
+  "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+  "evaluation_dataset": "evaluation/nlqa_questions.json",
+  "evaluation_status": "completed_with_errors",
+  "expected_answers_source": "Independently calculated from validated DuckDB fact and dimension tables.",
+  "generation_configuration": {
+    "http_timeout_ms": 30000,
+    "max_total_attempts": 2,
+    "response_json_schema": "QuerySelection.model_json_schema(), without unsupported additionalProperties",
+    "response_mime_type": "application/json",
+    "retry_policy": "transient failures only",
+    "temperature": 0
+  },
+  "metadata_variant": "enhanced",
+  "metrics": {
+    "answered_count": 0,
+    "answered_question_accuracy_pct": null,
+    "api_failure_count": 15,
+    "correct_query_selection_count": 0,
+    "end_to_end_accuracy_pct": 0.0,
+    "evaluated_count": 15,
+    "evaluation_coverage_pct": 100.0,
+    "evaluation_status": "completed_with_errors",
+    "failed_count": 15,
+    "mean_latency_ms": 150.557,
+    "median_latency_ms": 140.397,
+    "not_evaluated_count": 0,
+    "numerical_answer_accuracy_pct": 0.0,
+    "numerically_correct_count": 0,
+    "query_selection_accuracy_pct": 0.0,
+    "question_count": 15,
+    "sql_execution_success_count": 0,
+    "sql_execution_success_pct": 0.0,
+    "token_usage": {
+      "observed_response_count": {
+        "candidate_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0
+      },
+      "totals": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      }
+    },
+    "unanswered_count": 15,
+    "unsupported_count": 0
+  },
+  "model": "gemini-2.5-flash-lite",
+  "query_catalog_version": "fixed-v1",
+  "quota": null,
+  "results": [
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue": "6756895.91"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "gross_revenue_total",
+      "latency_ms": 238.343,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was total gross revenue across the full dataset?",
+      "question_id": "revenue-gross-lifetime",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "total_refunds": "424108.86"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "refunds_total",
+      "latency_ms": 169.195,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How much was refunded in total, using return dates?",
+      "question_id": "revenue-refunds-lifetime",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "net_revenue": "6332787.05"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "net_revenue_lifetime",
+      "latency_ms": 134.513,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was lifetime net revenue after refunds?",
+      "question_id": "revenue-net-lifetime",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "sale_count": 5000
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "sales_transaction_count",
+      "latency_ms": 125.313,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How many sales transactions were recorded?",
+      "question_id": "sales-transaction-count",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "customer_count": 250
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "unique_purchasing_customers",
+      "latency_ms": 170.894,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How many distinct customers made a purchase?",
+      "question_id": "customer-count",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "customer_id": "C0147",
+          "customer_segment": "Standard",
+          "gross_revenue": "47682.59"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "top_customer_by_gross_revenue",
+      "latency_ms": 132.664,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "Which customer generated the highest gross sales revenue?",
+      "question_id": "customer-top-revenue",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue_transaction_date": "164749.20",
+          "product_id": "P0067",
+          "product_name": "Synthetic Toys Item 067"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "top_product_by_gross_revenue",
+      "latency_ms": 176.908,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "Which product had the highest gross revenue?",
+      "question_id": "product-top-revenue",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_profit_before_returns": "135902.40",
+          "product_id": "P0088",
+          "product_name": "Synthetic Home Item 088"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "top_product_by_gross_profit",
+      "latency_ms": 149.249,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "Which product generated the highest gross profit before returns?",
+      "question_id": "product-top-profit",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue_transaction_date": "1491506.54",
+          "region": "South"
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "top_region_by_gross_revenue",
+      "latency_ms": 161.264,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "Which region had the highest transaction-date gross revenue?",
+      "question_id": "region-top-revenue",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue": "1307288.56",
+          "region": "North"
+        }
+      ],
+      "expected_parameters": {
+        "region": "North"
+      },
+      "expected_query_id": "gross_revenue_by_region",
+      "latency_ms": 135.754,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was gross sales revenue in the North region?",
+      "question_id": "region-north-revenue",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "total_sales_quantity": 27469
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "total_units_sold",
+      "latency_ms": 137.676,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How many product units were sold?",
+      "question_id": "quantity-sold",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "total_returned_quantity": 1706
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "total_units_returned",
+      "latency_ms": 126.006,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How many product units were returned?",
+      "question_id": "quantity-returned",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "return_rate_by_quantity": 0.0621063745
+        }
+      ],
+      "expected_parameters": {},
+      "expected_query_id": "overall_return_rate_by_quantity",
+      "latency_ms": 116.207,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was the overall return rate by quantity?",
+      "question_id": "return-rate-quantity",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "gross_revenue": "721749.78",
+          "reporting_basis": "transaction_date"
+        }
+      ],
+      "expected_parameters": {
+        "month": "2025-11"
+      },
+      "expected_query_id": "monthly_gross_revenue",
+      "latency_ms": 143.976,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "What was gross sales revenue for November 2025 by transaction date?",
+      "question_id": "monthly-sales-november",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    },
+    {
+      "actual_answer": null,
+      "actual_answer_text": null,
+      "answer_correct": false,
+      "api_failure": true,
+      "api_failure_count": 1,
+      "error": "Gemini query selection failed after 1 attempt(s): ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+      "evaluation_status": "failed",
+      "expected_answer": [
+        {
+          "reporting_basis": "return_date",
+          "total_refunds": "123425.89"
+        }
+      ],
+      "expected_parameters": {
+        "month": "2025-12"
+      },
+      "expected_query_id": "monthly_refunds",
+      "latency_ms": 140.397,
+      "model": null,
+      "query_selection_correct": false,
+      "question": "How much was refunded in December 2025 by return event date?",
+      "question_id": "monthly-refunds-december",
+      "quota_retry_delay": null,
+      "selected_parameters": {},
+      "selected_query_id": null,
+      "sql_execution_success": false,
+      "sql_parameters": [],
+      "sql_template": null,
+      "token_usage": {
+        "candidate_tokens": null,
+        "prompt_tokens": null,
+        "total_tokens": null
+      },
+      "unsupported": false
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 - **Resolution:** Added standard ingestion modules, row-level validation and
   quarantine, atomic Parquet staging replacement, reconciliation/audit reports,
   and isolated tests using synthetic fixtures.
-- **Verification:** Two baseline ingestion runs completed with 5,750 accepted
+- **Verification:** Two baseline ingestion runs completed with 5,850 accepted
   and 0 rejected records each. All four source counts reconciled, generated
   Parquet contents remained logically consistent, and gross revenue, refunds,
   and net revenue matched the clean synthetic baseline. Pytest passed 23 tests;
@@ -156,3 +156,90 @@
   alongside filesystem errors.
 - **Verification:** Confirmed the top-level exception symbol exists; the
   normal staged-output path passed the end-to-end orchestration runs.
+
+## ERR-018 — NLQA evaluation stalled on a Gemini HTTPS response
+
+- **Observed:** A live evaluation made no progress while waiting for an
+  HTTPS response and was interrupted.
+- **Root cause:** Requests could wait too long without progress, and completed
+  results needed durable per-question checkpoints.
+- **Resolution:** Configured the Gemini HTTP timeout, bounded transient retries,
+  per-question progress and checkpoints, resume for matching configurations,
+  and graceful interruption handling. Daily quota exhaustion is treated
+  separately under ERR-020.
+- **Verification:** Timeout and recovery behavior are covered by the focused
+  NLQA evaluation tests. This does not establish live Gemini availability.
+
+## ERR-020 — Gemini daily quota exhaustion was retried
+
+- **Observed:** The evaluator repeatedly received HTTP 429
+  `RESOURCE_EXHAUSTED` after the daily request quota had been exhausted.
+- **Root cause:** A daily per-model quota response was treated like a temporary
+  per-minute throttle.
+- **Resolution:** Inspect structured API error details, do not retry an
+  exhausted daily quota, save completed cases, record the provider retry
+  delay, mark remaining cases not evaluated, and report a quota-blocked run.
+- **Verification:** Regression tests cover quota classification, checkpoint
+  preservation, and summary aggregation. No new Gemini request was made for
+  this final validation.
+
+## ERR-021 — Initial final-validation checks reported lint and assertion issues
+
+- **Observed:** The first focused Ruff run found four style findings in the
+  new validation script; its inventory test also used a case-sensitive
+  substring assertion against sentence-case output.
+- **Root cause:** The initial implementation included a type-style mismatch,
+  an unnecessary f-string, separate equivalent status branches, and a
+  case-sensitive test expectation.
+- **Resolution:** Applied the Ruff-prescribed style changes and made the
+  assertion case-insensitive.
+- **Verification:** `uv run ruff check scripts/final_validation.py
+  tests/test_final_validation.py` passed; the focused tests passed 2/2.
+
+## ERR-022 — Docker image build cache ownership and frontend lookup
+
+- **Observed:** A non-root model-preparation step could not use uv cache files
+  created by root. A separate build attempt also timed out resolving the
+  remote Dockerfile frontend.
+- **Root cause:** Cache ownership was not handed to UID 10001, and the syntax
+  directive required an external Dockerfile frontend lookup.
+- **Resolution:** Corrected cache ownership and removed the unnecessary remote
+  frontend directive.
+- **Verification:** The subsequent `retailiq-capstone:1.0` image build
+  completed; health, smoke tests, and post-restart vector/log persistence
+  checks passed. The results are reused in
+  `evidence/14_docker_deployment/container_validation_reused.json`; Docker was
+  not rerun for Activities 16–21.
+
+## ERR-023 — Final validator direct execution could not import project modules
+
+- **Observed:** `uv run python scripts/final_validation.py` raised
+  `ModuleNotFoundError: No module named 'scripts'` while importing the
+  warehouse verifier.
+- **Root cause:** Direct script execution placed `scripts/`, but not the
+  repository root, on Python's import path.
+- **Resolution:** Add the resolved repository root to `sys.path` before
+  importing project modules.
+- **Verification:** Direct script execution completed and reported zero
+  required local failures.
+
+## ERR-024 — Ruff evidence encoding differed on Windows
+
+- **Observed:** Final validation raised `UnicodeDecodeError` when reading
+  PowerShell `Tee-Object` output written as UTF-16.
+- **Root cause:** The report reader assumed UTF-8 output on every platform.
+- **Resolution:** Detect UTF-16 byte-order marks and decode UTF-16; otherwise
+  read UTF-8 (including an optional UTF-8 BOM).
+- **Verification:** Added a Windows UTF-16 regression test and successfully
+  parsed the saved Ruff result in final validation.
+
+## ERR-025 — JUnit suite counts were nested below the XML root
+
+- **Observed:** Final validation reported zero tests despite pytest recording
+  109 passing cases.
+- **Root cause:** Pytest wrote a `<testsuites>` root containing counts on its
+  child `<testsuite>` element; the validator read only root attributes.
+- **Resolution:** Aggregate test, failure, error, and skipped counts across
+  JUnit suite elements, with support for a single-suite root.
+- **Verification:** Added a focused nested-suite regression test; the full
+  suite passed 109 tests and final validation recorded the correct counts.

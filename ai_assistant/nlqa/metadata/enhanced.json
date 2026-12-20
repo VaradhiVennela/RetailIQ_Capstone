@@ -1,0 +1,170 @@
+{
+  "variant": "enhanced",
+  "tables": {
+    "dim_customer": {
+      "description": "Current-state synthetic retail customer attributes.",
+      "grain": "One row per customer_key.",
+      "relationships": ["fact_sales.customer_key", "fact_returns.customer_key"],
+      "columns": [
+        {"name": "customer_key", "type": "VARCHAR", "description": "Stable customer dimension key.", "synonyms": ["customer key", "customer identifier"]},
+        {"name": "customer_id", "type": "VARCHAR", "description": "Synthetic customer ID.", "synonyms": ["customer", "shopper ID"]},
+        {"name": "customer_segment", "type": "VARCHAR", "description": "Synthetic Budget, Standard, or Premium segment.", "synonyms": ["segment", "customer tier"]},
+        {"name": "city", "type": "VARCHAR", "description": "Synthetic customer city.", "synonyms": ["town", "customer city"]},
+        {"name": "region", "type": "VARCHAR", "description": "Synthetic sales region.", "synonyms": ["area", "territory"]},
+        {"name": "join_date", "type": "DATE", "description": "Customer join date.", "synonyms": ["signup date", "member since"]}
+      ]
+    },
+    "dim_date": {
+      "description": "Continuous calendar dimension covering transaction and return dates.",
+      "grain": "One row per date_key.",
+      "relationships": ["fact_sales.date_key", "fact_returns.return_date_key", "fact_returns.original_sale_date_key"],
+      "columns": [
+        {"name": "date_key", "type": "INTEGER", "description": "Calendar key encoded YYYYMMDD.", "synonyms": ["date key"]},
+        {"name": "date_day", "type": "DATE", "description": "Calendar date.", "synonyms": ["date", "day"]},
+        {"name": "day_of_month", "type": "INTEGER", "description": "Day number within month.", "synonyms": ["day"]},
+        {"name": "day_of_week", "type": "INTEGER", "description": "Day number within week.", "synonyms": ["weekday number"]},
+        {"name": "day_name", "type": "VARCHAR", "description": "Calendar weekday name.", "synonyms": ["weekday"]},
+        {"name": "month_number", "type": "INTEGER", "description": "Month number.", "synonyms": ["month"]},
+        {"name": "month_name", "type": "VARCHAR", "description": "Calendar month name.", "synonyms": ["month"]},
+        {"name": "quarter_number", "type": "INTEGER", "description": "Calendar quarter number.", "synonyms": ["quarter"]},
+        {"name": "year_number", "type": "INTEGER", "description": "Calendar year.", "synonyms": ["year"]},
+        {"name": "day_of_year", "type": "INTEGER", "description": "Ordinal calendar day.", "synonyms": ["ordinal day"]},
+        {"name": "is_weekend", "type": "BOOLEAN", "description": "Whether the date is Saturday or Sunday.", "synonyms": ["weekend"]}
+      ]
+    },
+    "dim_product": {
+      "description": "Current-state synthetic product attributes and documented synthetic price/cost.",
+      "grain": "One row per product_key.",
+      "relationships": ["fact_sales.product_key", "fact_returns.product_key"],
+      "columns": [
+        {"name": "product_key", "type": "VARCHAR", "description": "Stable product dimension key.", "synonyms": ["product key"]},
+        {"name": "product_id", "type": "VARCHAR", "description": "Synthetic product ID.", "synonyms": ["SKU", "item ID", "product"]},
+        {"name": "product_name", "type": "VARCHAR", "description": "Generated synthetic product label.", "synonyms": ["item name", "product name"]},
+        {"name": "category", "type": "VARCHAR", "description": "Synthetic product category.", "synonyms": ["department", "product group"]},
+        {"name": "unit_price", "type": "DECIMAL(18,2)", "description": "Selling price per unit.", "synonyms": ["price", "selling price"]},
+        {"name": "unit_cost", "type": "DECIMAL(18,2)", "description": "Synthetic cost per unit, below selling price.", "synonyms": ["cost", "unit cost"]}
+      ]
+    },
+    "fact_returns": {
+      "description": "Return transactions with event-date and originating-sale-date semantics.",
+      "grain": "One row per return_id.",
+      "relationships": ["fact_sales.sale_id", "dim_customer.customer_key", "dim_product.product_key", "dim_date.return_date_key", "dim_date.original_sale_date_key"],
+      "columns": [
+        {"name": "return_id", "type": "VARCHAR", "description": "Unique synthetic return ID.", "synonyms": ["return", "return transaction"]},
+        {"name": "sale_id", "type": "VARCHAR", "description": "Original sale ID.", "synonyms": ["transaction ID", "receipt"]},
+        {"name": "return_date_key", "type": "INTEGER", "description": "Calendar key for return event date.", "synonyms": ["return date key"]},
+        {"name": "return_date", "type": "DATE", "description": "Date refund/return event occurred.", "synonyms": ["refund date", "return date"]},
+        {"name": "original_sale_date_key", "type": "INTEGER", "description": "Calendar key for original sale date.", "synonyms": ["sale date key"]},
+        {"name": "original_sale_date", "type": "DATE", "description": "Date of the sale associated with return.", "synonyms": ["transaction date"]},
+        {"name": "customer_key", "type": "VARCHAR", "description": "Customer key inherited from original sale.", "synonyms": ["customer"]},
+        {"name": "product_key", "type": "VARCHAR", "description": "Product key inherited from original sale.", "synonyms": ["item"]},
+        {"name": "return_quantity", "type": "BIGINT", "description": "Number of units returned.", "synonyms": ["units returned", "returned quantity"]},
+        {"name": "refund_amount", "type": "DECIMAL(18,2)", "description": "Refund in exact currency units.", "synonyms": ["refund", "refunds", "returned revenue"]},
+        {"name": "return_reason", "type": "VARCHAR", "description": "Synthetic return reason.", "synonyms": ["reason"]}
+      ]
+    },
+    "fact_sales": {
+      "description": "Sale transactions at original sale grain.",
+      "grain": "One row per sale_id.",
+      "relationships": ["dim_customer.customer_key", "dim_product.product_key", "dim_date.date_key"],
+      "columns": [
+        {"name": "sale_id", "type": "VARCHAR", "description": "Unique synthetic sale transaction ID.", "synonyms": ["transaction", "order", "sale"]},
+        {"name": "date_key", "type": "INTEGER", "description": "Calendar key for sale_date.", "synonyms": ["transaction date key"]},
+        {"name": "sale_date", "type": "DATE", "description": "Date the sale transaction occurred.", "synonyms": ["transaction date", "sales date"]},
+        {"name": "customer_key", "type": "VARCHAR", "description": "Customer dimension key.", "synonyms": ["customer"]},
+        {"name": "product_key", "type": "VARCHAR", "description": "Product dimension key.", "synonyms": ["product", "item"]},
+        {"name": "quantity", "type": "BIGINT", "description": "Units purchased.", "synonyms": ["units sold", "sales quantity"]},
+        {"name": "unit_price", "type": "DECIMAL(18,2)", "description": "Original unit selling price.", "synonyms": ["price"]},
+        {"name": "gross_revenue", "type": "DECIMAL(18,2)", "description": "Quantity multiplied by original unit price, before refunds.", "synonyms": ["gross sales", "sales revenue", "revenue"]},
+        {"name": "sales_cost", "type": "DECIMAL(18,2)", "description": "Quantity multiplied by synthetic product unit cost.", "synonyms": ["cost of goods"]},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)", "description": "Gross revenue less synthetic sales cost, before refunds.", "synonyms": ["gross profit", "profitability", "margin dollars"]},
+        {"name": "payment_method", "type": "VARCHAR", "description": "Synthetic payment category.", "synonyms": ["payment"]}
+      ]
+    },
+    "mart_monthly_sales": {
+      "description": "Monthly measures split into transaction-date and return-date rows.",
+      "grain": "One row per period_start_date and reporting_basis.",
+      "relationships": [],
+      "columns": [
+        {"name": "period_start_date", "type": "DATE", "description": "First calendar day of reporting month.", "synonyms": ["month", "period"]},
+        {"name": "reporting_basis", "type": "VARCHAR", "description": "transaction_date for sales and sale cohort; return_date for refund events.", "synonyms": ["date basis", "reporting date"]},
+        {"name": "gross_revenue", "type": "DECIMAL(18,2)", "description": "Gross sales in transaction-date rows only.", "synonyms": ["monthly sales", "revenue"]},
+        {"name": "total_refunds", "type": "DECIMAL(18,2)", "description": "Refund events in return-date rows only.", "synonyms": ["monthly refunds", "refunds"]},
+        {"name": "total_sales_quantity", "type": "BIGINT", "description": "Units sold in transaction-date rows.", "synonyms": ["sales volume", "units sold"]},
+        {"name": "total_returned_quantity", "type": "BIGINT", "description": "Units returned; transaction rows use sale cohort and return rows use event date.", "synonyms": ["returns volume", "units returned"]},
+        {"name": "return_rate_by_quantity", "type": "DOUBLE", "description": "Returned units divided by sold units; populated for transaction-date sale cohorts.", "synonyms": ["return rate"]},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)", "description": "Sales gross profit before refunds, in transaction-date rows.", "synonyms": ["gross profit", "profit"]}
+      ]
+    },
+    "mart_product_performance": {
+      "description": "Product-level sales and return measures, with sales and return facts aggregated independently.",
+      "grain": "One row per product_key.",
+      "relationships": ["dim_product.product_key"],
+      "columns": [
+        {"name": "product_key", "type": "VARCHAR", "description": "Stable product key.", "synonyms": ["item key"]},
+        {"name": "product_id", "type": "VARCHAR", "description": "Synthetic product ID.", "synonyms": ["SKU", "item"]},
+        {"name": "product_name", "type": "VARCHAR", "description": "Synthetic product name.", "synonyms": ["item name"]},
+        {"name": "category", "type": "VARCHAR", "description": "Synthetic product category.", "synonyms": ["department"]},
+        {"name": "unit_price", "type": "DECIMAL(18,2)", "description": "Selling price per unit.", "synonyms": ["price"]},
+        {"name": "unit_cost", "type": "DECIMAL(18,2)", "description": "Synthetic cost per unit.", "synonyms": ["cost"]},
+        {"name": "gross_revenue_transaction_date", "type": "DECIMAL(18,2)", "description": "Gross sales by sale transaction date.", "synonyms": ["sales", "revenue"]},
+        {"name": "total_refunds_return_date", "type": "DECIMAL(18,2)", "description": "Refunds by return event date.", "synonyms": ["refunds"]},
+        {"name": "total_sales_quantity", "type": "BIGINT", "description": "Units sold.", "synonyms": ["units sold"]},
+        {"name": "total_returned_quantity", "type": "BIGINT", "description": "Units returned.", "synonyms": ["units returned"]},
+        {"name": "return_rate_by_quantity", "type": "DOUBLE", "description": "Returned units divided by sold units.", "synonyms": ["return rate"]},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)", "description": "Gross revenue less synthetic cost, before refunds.", "synonyms": ["gross profit", "profitability"]}
+      ]
+    },
+    "mart_regional_sales": {
+      "description": "Regional sales and refunds aggregated independently by customer region.",
+      "grain": "One row per region.",
+      "relationships": ["dim_customer.region"],
+      "columns": [
+        {"name": "region", "type": "VARCHAR", "description": "Synthetic customer region.", "synonyms": ["area", "territory"]},
+        {"name": "gross_revenue_transaction_date", "type": "DECIMAL(18,2)", "description": "Gross sales attributed by transaction date.", "synonyms": ["regional sales", "regional revenue"]},
+        {"name": "total_refunds_return_date", "type": "DECIMAL(18,2)", "description": "Refunds attributed by return event date.", "synonyms": ["regional refunds"]},
+        {"name": "total_sales_quantity", "type": "BIGINT", "description": "Units sold in the region.", "synonyms": ["sales volume", "units"]},
+        {"name": "total_returned_quantity", "type": "BIGINT", "description": "Units returned in the region.", "synonyms": ["returns volume"]},
+        {"name": "return_rate_by_quantity", "type": "DOUBLE", "description": "Returned units divided by sold units.", "synonyms": ["return rate"]},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)", "description": "Sales gross profit before refunds.", "synonyms": ["gross profit", "profit"]}
+      ]
+    },
+    "mart_revenue_summary": {
+      "description": "Lifetime summary with sales and refund facts aggregated separately.",
+      "grain": "One row for the full validated source period.",
+      "relationships": [],
+      "columns": [
+        {"name": "sale_count", "type": "BIGINT", "description": "Count of sales transactions.", "synonyms": ["transactions", "orders"]},
+        {"name": "return_count", "type": "BIGINT", "description": "Count of return transactions.", "synonyms": ["returns"]},
+        {"name": "gross_revenue_transaction_date", "type": "DECIMAL(18,2)", "description": "Sum of sale gross revenue by transaction date.", "synonyms": ["gross revenue", "sales", "revenue"]},
+        {"name": "total_refunds_return_date", "type": "DECIMAL(18,2)", "description": "Sum of refunds by return event date.", "synonyms": ["refunds", "returns value"]},
+        {"name": "net_revenue_lifetime", "type": "DECIMAL(18,2)", "description": "Lifetime gross revenue minus lifetime refunds; not a period allocation.", "synonyms": ["net sales", "net revenue"]},
+        {"name": "total_sales_quantity", "type": "BIGINT", "description": "Total units sold.", "synonyms": ["units sold"]},
+        {"name": "total_returned_quantity", "type": "BIGINT", "description": "Total units returned.", "synonyms": ["units returned"]},
+        {"name": "return_rate_by_quantity", "type": "DOUBLE", "description": "Total returned units divided by total units sold.", "synonyms": ["return rate"]},
+        {"name": "gross_profit_before_returns", "type": "DECIMAL(18,2)", "description": "Gross revenue less synthetic product cost, before refunds.", "synonyms": ["gross profit", "profitability"]}
+      ]
+    }
+  },
+  "metric_definitions": {
+    "gross_revenue": "Sum of fact_sales.gross_revenue on transaction date.",
+    "total_refunds": "Sum of fact_returns.refund_amount on return event date.",
+    "net_revenue": "Lifetime gross revenue less lifetime refunds; do not imply period allocation.",
+    "return_rate_by_quantity": "Total returned units divided by units sold; monthly transaction-date rows use sale-cohort returns.",
+    "gross_profit_before_returns": "Gross revenue less quantity multiplied by documented synthetic product unit_cost; refunds are not deducted."
+  },
+  "date_reporting_rules": [
+    "Sales are reported by fact_sales.sale_date.",
+    "Refunds are reported by fact_returns.return_date, not original_sale_date.",
+    "Monthly marts have separate transaction_date and return_date rows.",
+    "A month-specific question must select the requested reporting basis; never shift return events into a sale month."
+  ],
+  "relationship_definitions": [
+    "fact_sales.customer_key references dim_customer.customer_key.",
+    "fact_sales.product_key references dim_product.product_key.",
+    "fact_sales.date_key references dim_date.date_key.",
+    "fact_returns.sale_id references fact_sales.sale_id.",
+    "fact_returns.customer_key and product_key are inherited from the original sale.",
+    "fact_returns.return_date_key and original_sale_date_key reference dim_date.date_key."
+  ]
+}

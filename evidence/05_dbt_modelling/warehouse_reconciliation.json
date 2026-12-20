@@ -87,7 +87,7 @@
     "net_revenue": "6332787.05",
     "refunds": "424108.86"
   },
-  "source_run_id": "00a12514-6f1b-497e-ad17-ab51bde2eefd",
-  "verified_at_utc": "2026-12-16T11:53:58.556874+00:00",
+  "source_run_id": "8b903a22-1a08-4ba7-8c2b-236a7ce93395",
+  "verified_at_utc": "2026-12-20T06:14:24.255038+00:00",
   "warehouse": "data/warehouse/retailiq.duckdb"
 }
